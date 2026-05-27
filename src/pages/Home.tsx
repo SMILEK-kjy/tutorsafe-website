@@ -88,12 +88,26 @@ function BusinessCarousel() {
 
 const identityEntries = [
   {
-    title: "我是大学生家教",
+    title: "我是大学生",
     concern: "怎么报价？试课前问什么？",
     path: "查价格 → 看经验 → 发布求助",
     button: "查看接单参考",
-    image: "home-entry-student-tutor.jpg",
-    to: "/experience-library"
+    image: "home-entry-student.jpg",
+    to: "/experience-library",
+    icon: "student",
+    tone: "text-[#a9653f]",
+    bg: "bg-[#f4dfcf]"
+  },
+  {
+    title: "我是独立教师",
+    concern: "如何展示教学经验？怎样获得更多曝光？",
+    path: "完善主页 → 沉淀经验 → 申请曝光",
+    button: "了解教师展示",
+    image: "home-entry-independent-teacher.jpg",
+    to: "/independent-teachers",
+    icon: "teacher",
+    tone: "text-goldbrown",
+    bg: "bg-linen"
   },
   {
     title: "我是家长",
@@ -101,7 +115,10 @@ const identityEntries = [
     path: "看模板 → 查价格 → 发帖咨询",
     button: "查看需求模板",
     image: "home-entry-parent.jpg",
-    to: "/experience-library"
+    to: "/experience-library",
+    icon: "parent",
+    tone: "text-moss",
+    bg: "bg-sage"
   },
   {
     title: "我想了解行情",
@@ -109,7 +126,10 @@ const identityEntries = [
     path: "搜城市 → 看价格 → 看讨论",
     button: "查看价格参考",
     image: "home-entry-price.jpg",
-    to: "/price-reference"
+    to: "/price-reference",
+    icon: "price",
+    tone: "text-goldbrown",
+    bg: "bg-[#f2dfc3]"
   }
 ];
 
@@ -141,11 +161,17 @@ const businessServices = [
 ];
 
 const testimonialMeta = {
-  大学生家教: {
+  大学生: {
     note: "先看价格，再准备沟通清单",
     tone: "text-[#a9653f]",
     bg: "bg-[#f4dfcf]",
     icon: "book"
+  },
+  独立教师: {
+    note: "把教学经验沉淀成展示内容",
+    tone: "text-goldbrown",
+    bg: "bg-linen",
+    icon: "teacher"
   },
   家长: {
     note: "用模板把需求写得更清楚",
@@ -153,12 +179,6 @@ const testimonialMeta = {
     bg: "bg-sage",
     icon: "list"
   },
-  家教求职者: {
-    note: "从社区讨论补足试课问题",
-    tone: "text-goldbrown",
-    bg: "bg-linen",
-    icon: "chat"
-  }
 } as const;
 
 function ServiceIcon({ className = "" }: { className?: string }) {
@@ -172,8 +192,42 @@ function ServiceIcon({ className = "" }: { className?: string }) {
   );
 }
 
+function IdentityIcon({ type, className = "" }: { type: string; className?: string }) {
+  return (
+    <span className={`flex h-12 w-12 items-center justify-center rounded-full ${className}`}>
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        {type === "student" && (
+          <>
+            <path d="M5.5 5.5c2.8-.7 5-.3 6.5 1.2 1.5-1.5 3.7-1.9 6.5-1.2v12.8c-2.8-.7-5-.3-6.5 1.2-1.5-1.5-3.7-1.9-6.5-1.2V5.5z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M12 7v12M8 10h2M14 10h2M8 13h2M14 13h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </>
+        )}
+        {type === "teacher" && (
+          <>
+            <path d="M6 5.5h12v13H6z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M8.5 9h7M8.5 12h4.5M8.5 15h7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M16.5 5.5l2-2v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </>
+        )}
+        {type === "parent" && (
+          <>
+            <path d="M7 4.5h10a2 2 0 012 2v13H5v-13a2 2 0 012-2z" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </>
+        )}
+        {type === "price" && (
+          <>
+            <path d="M5 5h14v14H5z" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M8 9h8M8 13h3M14 13h2M8 17h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </>
+        )}
+      </svg>
+    </span>
+  );
+}
+
 function TestimonialIcon({ role }: { role: string }) {
-  const meta = testimonialMeta[role as keyof typeof testimonialMeta] ?? testimonialMeta["大学生家教"];
+  const meta = testimonialMeta[role as keyof typeof testimonialMeta] ?? testimonialMeta["大学生"];
 
   return (
     <span className={`flex h-14 w-14 items-center justify-center rounded-full ${meta.bg} ${meta.tone}`}>
@@ -191,10 +245,11 @@ function TestimonialIcon({ role }: { role: string }) {
             <path d="M9 4.5a3 3 0 016 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </>
         )}
-        {meta.icon === "chat" && (
+        {meta.icon === "teacher" && (
           <>
-            <path d="M5 6.5h14v9H9l-4 3v-12z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M8.5 10h7M8.5 13h4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M6 5.5h12v13H6z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M8.5 9h7M8.5 12h4.5M8.5 15h7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M16.5 5.5l2-2v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </>
         )}
       </svg>
@@ -210,7 +265,7 @@ export default function Home() {
           <p className="eyebrow">TutorSafe｜家教信息透明化平台</p>
           <h1 className="mt-5 font-display text-5xl leading-tight text-umber md:text-6xl">让家教信息更透明</h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-coffee">
-            TutorSafe 通过互助社区、价格参考和家教经验内容，帮助大学生家教与家长在正式沟通前，更清楚地了解价格、需求、试课安排和沟通要点。
+            TutorSafe 通过互助社区、价格参考和经验内容，帮助大学生、独立教师与家长在正式沟通前，更清楚地了解价格、需求、试课安排和沟通要点。
           </p>
           <p className="mt-5 text-sm text-moss">城市行情参考｜学校周边价格｜发帖求助交流｜家教经验沉淀</p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -255,10 +310,10 @@ export default function Home() {
         <div className="max-w-3xl">
           <h2 className="title-section">不同用户，可以从不同入口开始</h2>
           <p className="mt-5 leading-8 text-coffee">
-            无论你是准备接家教的大学生、正在了解行情的家长，还是希望获得更多前期判断依据的用户，都可以先从价格、需求和经验内容出发。
+            无论你是准备做家教的大学生、长期沉淀教学内容的独立教师、正在了解行情的家长，还是希望获得更多前期判断依据的用户，都可以先从价格、需求和经验内容出发。
           </p>
         </div>
-        <div className="mt-10 grid gap-7 lg:grid-cols-3">
+        <div className="mt-10 grid gap-7 md:grid-cols-2">
           {identityEntries.map((item) => (
             <Link className="group rounded-[24px] border border-coffee/10 bg-white/70 p-5 shadow-soft transition hover:-translate-y-0.5 hover:bg-white" to={item.to} key={item.title}>
               <SoftImageFrame
@@ -270,7 +325,10 @@ export default function Home() {
                 className="shadow-none"
               />
               <div className="pt-6">
-                <h3 className="font-display text-2xl text-umber">{item.title}</h3>
+                <div className="flex items-center gap-3">
+                  <IdentityIcon type={item.icon} className={`${item.bg} ${item.tone}`} />
+                  <h3 className="font-display text-2xl text-umber">{item.title}</h3>
+                </div>
                 <p className="mt-3 text-sm text-coffee">关心：{item.concern}</p>
                 <p className="mt-2 text-sm text-moss">推荐路径：{item.path}</p>
                 <span className="mt-5 inline-flex text-sm font-medium text-moss">{item.button} →</span>

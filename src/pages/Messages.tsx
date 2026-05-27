@@ -45,7 +45,7 @@ export default function Messages() {
         imageAlt="站内沟通记录与学习资料"
       >
         <div className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
-          TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。请勿发送身份证、学生证、住址、微信号等敏感信息。
+          TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。请勿发送证件、住址或私人联系方式等敏感信息。
         </div>
       </PageHero>
 

@@ -85,7 +85,7 @@ export default function ExperienceLibrary() {
             <p className="eyebrow">Templates</p>
             <h2 className="title-section mt-3">常用模板精选</h2>
             <p className="mt-4 leading-8 text-coffee">
-              这些基础模板保持免费展示，用于帮助家长、学生和大学生家教在正式沟通前把信息整理清楚。
+              这些基础模板保持免费展示，用于帮助家长、学生和大学生在正式沟通前把信息整理清楚。
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

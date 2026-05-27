@@ -8,7 +8,9 @@ interface ImagePlaceholderProps {
 type PlaceholderKind = "desk" | "discussion" | "price" | "experience" | "teacher" | "pack" | "partnership" | "profile";
 
 const placeholderMeta: Record<string, { purpose: string; kind: PlaceholderKind }> = {
-  "home-entry-student-tutor.jpg": { purpose: "大学生家教入口场景", kind: "teacher" },
+  "home-entry-student-tutor.jpg": { purpose: "大学生入口场景", kind: "teacher" },
+  "home-entry-student.jpg": { purpose: "大学生接单参考入口", kind: "teacher" },
+  "home-entry-independent-teacher.jpg": { purpose: "独立教师展示入口", kind: "teacher" },
   "home-entry-parent.jpg": { purpose: "家长整理需求场景", kind: "desk" },
   "home-entry-price.jpg": { purpose: "城市价格行情参考", kind: "price" },
   "home-preview-price.jpg": { purpose: "价格参考预览", kind: "price" },

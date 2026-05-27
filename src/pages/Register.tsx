@@ -41,8 +41,13 @@ export default function Register() {
             <label className="grid gap-2">
               <span className="label">用户身份</span>
               <select className="field" value={role} onChange={(event) => setRole(event.target.value as UserRole)}>
-                {["大学生家教", "家长", "学生", "了解行情"].map((item) => <option key={item}>{item}</option>)}
+                {["大学生", "独立教师", "家长", "学生", "了解行情"].map((item) => <option key={item}>{item}</option>)}
               </select>
+              {role === "独立教师" && (
+                <p className="rounded-lg bg-linen/70 p-4 text-sm leading-7 text-coffee">
+                  独立教师适合长期从事家教、学科辅导或教学内容沉淀，希望建立展示页、沉淀经验内容或申请增值曝光的用户。
+                </p>
+              )}
             </label>
             <button className="btn-primary" type="submit">注册</button>
           </form>

@@ -17,6 +17,8 @@ const imageMap: Record<string, string> = {
   "price-reference.jpg": priceReference,
   "trial-lesson.jpg": trialLesson,
   "home-entry-student-tutor.jpg": trialLesson,
+  "home-entry-student.jpg": trialLesson,
+  "home-entry-independent-teacher.jpg": experienceLibrary,
   "home-entry-parent.jpg": parentStudentNotes,
   "home-entry-price.jpg": priceReference,
   "home-preview-price.jpg": priceReference,

@@ -6,6 +6,7 @@ export default function PostCard({ post }: { post: Post }) {
     <Link className="soft-card block p-6 transition hover:-translate-y-1 hover:bg-white" to={`/community/${post.id}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs text-coffee/70">
         <span className="tag">{post.infoTag}</span>
+        <span className="tag">{post.role}</span>
         <span>{post.type}</span>
         <span>{post.createdAt}</span>
       </div>

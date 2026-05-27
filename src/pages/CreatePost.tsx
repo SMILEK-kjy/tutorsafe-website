@@ -7,7 +7,7 @@ import { calculateCompleteness, getInfoTag, savePost } from "../utils/storage";
 
 const initialForm = {
   title: "",
-  role: "大学生家教" as UserRole,
+  role: "大学生" as UserRole,
   city: "",
   school: "",
   subject: "",
@@ -99,8 +99,13 @@ export default function CreatePost() {
             <label className="grid gap-2">
               <span className="label">用户身份</span>
               <select className="field" value={form.role} onChange={(event) => update("role", event.target.value)}>
-                {["大学生家教", "家长", "学生", "了解行情"].map((role) => <option key={role}>{role}</option>)}
+                {["大学生", "独立教师", "家长", "学生", "了解行情"].map((role) => <option key={role}>{role}</option>)}
               </select>
+              {form.role === "独立教师" && (
+                <p className="rounded-lg bg-linen/70 p-4 text-sm leading-7 text-coffee">
+                  你可以描述自己的教学方向、经验内容、展示需求，或拿不准的教学沟通问题，例如试课流程如何设计、教学经验如何整理成文章、独立教师主页需要补充哪些信息。请不要发布接单广告、私人联系方式或交易型表达。
+                </p>
+              )}
             </label>
             <label className="grid gap-2">
               <span className="label">帖子类型</span>

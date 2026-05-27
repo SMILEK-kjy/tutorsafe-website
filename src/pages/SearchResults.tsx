@@ -6,11 +6,26 @@ import { getAllPosts } from "../utils/storage";
 
 const includes = (source: string, keyword: string) => source.toLowerCase().includes(keyword.toLowerCase());
 
+const independentResources = [
+  {
+    title: "独立教师展示",
+    summary: "了解独立教师主页、教学经验沉淀、增值曝光和站内沟通边界。",
+    to: "/independent-teachers",
+    keywords: "独立教师 教师展示 增值曝光 教师主页 教学经验沉淀 展示页"
+  },
+  {
+    title: "独立教师主页搭建指南",
+    summary: "在经验库高级教学包中查看独立教师主页结构和展示申请材料样例。",
+    to: "/experience-library/pack-independent-profile-guide",
+    keywords: "独立教师 教师主页 教学包 高级教学包 增值曝光 内容沉淀"
+  }
+];
+
 export default function SearchResults() {
   const [params] = useSearchParams();
   const keyword = params.get("q")?.trim() ?? "";
   const posts = getAllPosts().filter((post) =>
-    includes([post.title, post.city, post.school, post.subject, post.grade, post.detail, post.type].join(" "), keyword)
+    includes([post.title, post.role, post.city, post.school, post.subject, post.grade, post.detail, post.type].join(" "), keyword)
   );
   const prices = priceItems.filter((item) =>
     includes([item.city, item.school, item.grade, item.subject, item.priceRange, item.note].join(" "), keyword)
@@ -26,7 +41,8 @@ export default function SearchResults() {
       article.useCase ?? ""
     ].join(" "), keyword)
   );
-  const isEmpty = !posts.length && !prices.length && !resultArticles.length;
+  const resources = independentResources.filter((item) => includes([item.title, item.summary, item.keywords].join(" "), keyword));
+  const isEmpty = !posts.length && !prices.length && !resultArticles.length && !resources.length;
 
   return (
     <section className="container-page section-gap">
@@ -76,6 +92,20 @@ export default function SearchResults() {
               ))}
             </div>
           </section>
+          {resources.length > 0 && (
+            <section>
+              <h2 className="font-display text-3xl text-umber">独立教师</h2>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {resources.map((item) => (
+                  <Link className="rounded-lg border border-coffee/10 bg-white/70 p-5 shadow-soft" to={item.to} key={item.title}>
+                    <p className="tag w-fit">独立教师</p>
+                    <h3 className="mt-4 text-xl font-medium text-umber">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-coffee">{item.summary}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </section>

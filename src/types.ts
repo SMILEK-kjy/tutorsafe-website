@@ -1,6 +1,6 @@
-export type UserRole = "大学生家教" | "家长" | "学生" | "了解行情";
+export type UserRole = "大学生" | "独立教师" | "家长" | "学生" | "了解行情";
 
-export type PostType = "价格咨询" | "试课沟通" | "需求判断" | "经验分享" | "模板求助";
+export type PostType = "价格咨询" | "试课沟通" | "需求判断" | "经验分享" | "模板求助" | "教学经验" | "展示咨询" | "内容沉淀" | "课后反馈";
 
 export type InfoTag =
   | "信息较完整"

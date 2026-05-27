@@ -5,7 +5,16 @@ import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
 import { libraryContents } from "../data/mockData";
 import { getImageSrc } from "../utils/images";
-import { getAllMessageThreads, getAllPosts, getArticleFavorites, getCommentsMap, getFavorites, getStoredPosts, getUnlockedPacks } from "../utils/storage";
+import {
+  getAllMessageThreads,
+  getAllPosts,
+  getArticleFavorites,
+  getCommentsMap,
+  getFavorites,
+  getServiceApplications,
+  getStoredPosts,
+  getUnlockedPacks
+} from "../utils/storage";
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -42,6 +51,7 @@ export default function Profile() {
   const favoriteArticles = libraryContents.filter((article) => favoriteArticleIds.includes(article.id));
   const unlockedPackIds = getUnlockedPacks();
   const unlockedPacks = libraryContents.filter((article) => article.contentType === "高级教学包" && unlockedPackIds.includes(article.id));
+  const displayApplications = getServiceApplications().filter((item) => item.serviceType.includes("独立教师"));
   const comments = Object.values(getCommentsMap()).flat().filter((comment) => comment.authorId === user.id || comment.authorName === user.nickname);
   const messageThreads = getAllMessageThreads().slice(0, 4);
 
@@ -90,6 +100,33 @@ export default function Profile() {
                 <p className="mt-3 text-sm leading-7 text-coffee">{thread.sourceTitle}</p>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 className="font-display text-3xl text-umber">我的展示申请</h2>
+              <p className="mt-3 text-sm text-coffee/70">独立教师展示、增值曝光和主页资料申请会在这里保留本地记录。</p>
+            </div>
+            <Link className="btn-secondary" to="/independent-teachers">了解独立教师展示</Link>
+          </div>
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            {displayApplications.length ? displayApplications.map((item) => (
+              <div className="soft-card p-5" key={item.id}>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-medium text-umber">{item.name}</p>
+                  <span className="tag">{item.status}</span>
+                </div>
+                <p className="mt-2 text-xs text-moss">{item.serviceType}｜{item.createdAt}</p>
+                <p className="mt-3 text-sm leading-7 text-coffee">{item.note}</p>
+              </div>
+            )) : (
+              <div className="soft-card p-6">
+                <p className="text-coffee">你还没有提交独立教师展示申请。</p>
+                <Link className="mt-5 inline-flex text-sm font-medium text-moss" to="/independent-teachers">了解独立教师展示 →</Link>
+              </div>
+            )}
           </div>
         </section>
 
