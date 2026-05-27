@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
 import { libraryContents } from "../data/mockData";
-import { getImageSrc } from "../utils/images";
 import {
   getArticleFavorites,
   getUnlockedPacks,
@@ -86,10 +85,10 @@ export default function ExperienceDetail() {
 
       <div className="mt-10">
         <SoftImageFrame
-          src={getImageSrc(article.coverImage)}
+          fileName={article.coverImage}
           alt={article.title}
-          placeholderName={article.coverImage}
-          suggestedSize="1920 × 960"
+          purpose={article.title}
+          size="1920 × 960"
           variant="article"
           fade="bottom"
         />

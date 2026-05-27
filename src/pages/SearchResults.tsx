@@ -50,8 +50,9 @@ export default function SearchResults() {
         eyebrow="Search"
         title={`你正在搜索：“${keyword || "关键词"}”`}
         description="搜索范围包括互助社区帖子、价格参考、经验库内容和独立教师相关内容。"
-        imageName="search-notes.jpg"
+        fileName="search-notes.jpg"
         imageAlt="搜索笔记和资料"
+        purpose="搜索资料与笔记"
       />
 
       {isEmpty ? (

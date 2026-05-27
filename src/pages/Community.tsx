@@ -27,8 +27,9 @@ export default function Community() {
         eyebrow="Community"
         title="家教互助社区"
         description="看看其他用户遇到过哪些家教问题，也可以发布你的疑问，让大家一起补充判断视角。"
-        imageName="community-hero-discussion.jpg"
+        fileName="community-hero-discussion.jpg"
         imageAlt="学生讨论家教信息"
+        purpose="社区讨论场景"
       >
         <div className="rounded-lg bg-sage/50 p-6">
           <p className="font-display text-2xl text-umber">信息标签</p>

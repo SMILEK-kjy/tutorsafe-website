@@ -34,8 +34,9 @@ export default function ExperienceLibrary() {
         eyebrow="Experience Library"
         title="经验库"
         description="整理免费经验内容与高级教学包，帮助用户更清楚地了解家教沟通、教学设计和内容沉淀方法。"
-        imageName="experience-library-hero.jpg"
+        fileName="experience-library-hero.jpg"
         imageAlt="经验整理、笔记本和学习资料"
+        purpose="经验库整理场景"
       >
         <div className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
           经验库统一承接免费经验与高级教学包。基础内容免费开放，高级教学包仅支持原型内模拟解锁和获取意向记录，不接入资金处理。

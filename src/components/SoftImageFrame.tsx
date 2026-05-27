@@ -1,10 +1,10 @@
-import ImagePlaceholder from "./ImagePlaceholder";
+import ImageSlot from "./ImageSlot";
 
 interface SoftImageFrameProps {
-  src?: string;
+  fileName: string;
   alt: string;
-  placeholderName: string;
-  suggestedSize?: string;
+  purpose?: string;
+  size?: string;
   variant?: "hero" | "card" | "banner" | "article" | "pageHero";
   fade?: "left" | "bottom" | "none";
   overlay?: boolean;
@@ -21,10 +21,10 @@ const variantClass = {
 };
 
 export default function SoftImageFrame({
-  src,
+  fileName,
   alt,
-  placeholderName,
-  suggestedSize,
+  purpose,
+  size,
   variant = "card",
   fade = "bottom",
   overlay = true,
@@ -42,15 +42,14 @@ export default function SoftImageFrame({
     <div
       className={`group relative overflow-hidden bg-[#f4eadc] shadow-[0_24px_70px_rgba(86,62,38,0.10)] ${variantClass[variant]} ${className}`}
     >
-      {src ? (
-        <img
-          className={`h-full w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.025] ${imageClassName}`}
-          src={src}
-          alt={alt}
-        />
-      ) : (
-        <ImagePlaceholder filename={placeholderName} suggestedSize={suggestedSize} className="min-h-full rounded-none" />
-      )}
+      <ImageSlot
+        fileName={fileName}
+        alt={alt}
+        purpose={purpose}
+        size={size}
+        className="h-full w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
+        imageClassName={imageClassName}
+      />
       {overlay && <div className="pointer-events-none absolute inset-0 bg-[#f5e8d3]/15" />}
       {fade !== "none" && <div className={`pointer-events-none absolute inset-0 ${fadeClass}`} />}
       <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_46px_rgba(255,248,236,0.32)]" />

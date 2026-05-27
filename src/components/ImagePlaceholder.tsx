@@ -34,6 +34,7 @@ const placeholderMeta: Record<string, { purpose: string; kind: PlaceholderKind }
   "partnership-hero.jpg": { purpose: "品牌与商务合作场景", kind: "partnership" },
   "profile-records.jpg": { purpose: "个人发布与收藏记录", kind: "profile" },
   "search-notes.jpg": { purpose: "搜索资料与笔记", kind: "desk" },
+  "messages-hero.jpg": { purpose: "站内沟通与信息确认", kind: "discussion" },
   "messages-dialogue.jpg": { purpose: "站内沟通与信息确认", kind: "discussion" },
   "post-detail-notes.jpg": { purpose: "帖子详情信息记录", kind: "discussion" },
   "login-study-corner.jpg": { purpose: "登录后查看个人记录", kind: "profile" },

@@ -5,7 +5,6 @@ import SoftImageFrame from "../components/SoftImageFrame";
 import { priceItems } from "../data/mockData";
 import { useAuth } from "../context/AuthContext";
 import type { Comment } from "../types";
-import { getImageSrc } from "../utils/images";
 import { addComment, createCommunicationIntent, getAllPosts, getComments, getFavorites, toggleFavorite } from "../utils/storage";
 
 export default function PostDetail() {
@@ -139,10 +138,10 @@ export default function PostDetail() {
 
         <aside className="space-y-7">
           <SoftImageFrame
-            src={getImageSrc("post-detail-notes.jpg")}
+            fileName="community-hero-discussion.jpg"
             alt="帖子详情辅助笔记"
-            placeholderName="post-detail-notes.jpg"
-            suggestedSize="900 × 1100"
+            purpose="帖子详情信息记录"
+            size="900 × 1100"
             variant="card"
             fade="bottom"
           />

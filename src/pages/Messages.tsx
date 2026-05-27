@@ -41,8 +41,9 @@ export default function Messages() {
         eyebrow="Messages"
         title="站内沟通"
         description="用于在正式交易前确认需求、价格参考、试课安排和信息细节。沟通内容仅作为前期了解，不构成平台撮合或履约承诺。"
-        imageName="messages-dialogue.jpg"
+        fileName="messages-hero.jpg"
         imageAlt="站内沟通记录与学习资料"
+        purpose="站内沟通与信息确认"
       >
         <div className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
           TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。请勿发送证件、住址或私人联系方式等敏感信息。

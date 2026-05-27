@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import type { Article } from "../types";
-import { getImageSrc } from "../utils/images";
 import {
   getArticleFavorites,
   getUnlockedPacks,
@@ -42,10 +41,10 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
       <Link className="absolute inset-0 z-10" to={`/experience-library/${article.id}`} aria-label={`阅读${article.title}`} />
       {!compact && (
         <SoftImageFrame
-          src={getImageSrc(article.coverImage)}
+          fileName={article.coverImage}
           alt={article.title}
-          placeholderName={article.coverImage}
-          suggestedSize="1200 × 760"
+          purpose={article.title}
+          size="1200 × 760"
           variant="card"
           className="rounded-b-none shadow-none"
         />

@@ -42,8 +42,9 @@ export default function Partnership() {
         eyebrow="Partnership"
         title="品牌合作 / 商务合作"
         description="面向教育品牌、家教机构、校园社群与内容平台，开放内容共创、专题展示和品牌合作入口。"
-        imageName="partnership-hero.jpg"
+        fileName="partnership-hero.jpg"
         imageAlt="品牌合作资料与讨论"
+        purpose="品牌与商务合作场景"
       >
         <p className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
           合作范围仅限信息展示、内容产品、增值曝光和品牌合作，不涉及家教交易付款或履约担保。

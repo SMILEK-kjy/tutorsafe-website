@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
 import type { UserRole } from "../types";
-import { getImageSrc } from "../utils/images";
 
 export default function Register() {
   const [nickname, setNickname] = useState("");
@@ -53,10 +52,10 @@ export default function Register() {
           </form>
         </div>
         <SoftImageFrame
-          src={getImageSrc("register-notes.jpg")}
+          fileName="profile-records.jpg"
           alt="注册页笔记"
-          placeholderName="register-notes.jpg"
-          suggestedSize="1200 × 900"
+          purpose="注册前整理用户信息"
+          size="1200 × 900"
           variant="pageHero"
           fade="left"
         />

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import PageHero from "../components/PageHero";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { cities, grades, priceItems, schools, subjects } from "../data/mockData";
-import { getImageSrc } from "../utils/images";
 
 const filters = [
   ["城市", "city", cities],
@@ -24,8 +23,9 @@ export default function PriceReference() {
         eyebrow="Price Reference"
         title="全国高校周边家教价格参考"
         description="按城市、学校、年级和科目查看价格区间。"
-        imageName="price-hero-campus.jpg"
+        fileName="price-hero-campus.jpg"
         imageAlt="校园和图书馆"
+        purpose="高校周边价格参考"
       />
 
       <div className="mt-10 soft-card p-5">
@@ -61,10 +61,10 @@ export default function PriceReference() {
       </div>
       <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-cream/60 p-6 lg:grid-cols-[0.72fr_1fr]">
         <SoftImageFrame
-          src={getImageSrc("price-notebook-calculator.jpg")}
+          fileName="price-hero-campus.jpg"
           alt="价格表、计算器和笔记"
-          placeholderName="price-notebook-calculator.jpg"
-          suggestedSize="1400 × 900"
+          purpose="价格参考说明"
+          size="1400 × 900"
           variant="card"
           fade="left"
           className="shadow-none"

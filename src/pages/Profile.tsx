@@ -4,7 +4,6 @@ import PostCard from "../components/PostCard";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
 import { libraryContents } from "../data/mockData";
-import { getImageSrc } from "../utils/images";
 import {
   getAllMessageThreads,
   getAllPosts,
@@ -24,10 +23,10 @@ export default function Profile() {
       <section className="container-page section-gap">
         <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <SoftImageFrame
-            src={getImageSrc("profile-records.jpg")}
+            fileName="profile-records.jpg"
             alt="我的主页记录"
-            placeholderName="profile-records.jpg"
-            suggestedSize="1200 × 900"
+            purpose="个人发布与收藏记录"
+            size="1200 × 900"
             variant="pageHero"
             fade="left"
           />
@@ -59,10 +58,10 @@ export default function Profile() {
     <section className="container-page section-gap">
       <div className="grid items-center gap-8 rounded-[28px] bg-white/70 p-6 shadow-soft lg:grid-cols-[0.72fr_1fr]">
         <SoftImageFrame
-          src={getImageSrc("profile-records.jpg")}
+          fileName="profile-records.jpg"
           alt="我的主页记录"
-          placeholderName="profile-records.jpg"
-          suggestedSize="1200 × 900"
+          purpose="个人发布与收藏记录"
+          size="1200 × 900"
           variant="card"
           fade="left"
           className="shadow-none"

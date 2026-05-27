@@ -7,8 +7,9 @@ export default function About() {
         eyebrow="About"
         title="关于 TutorSafe"
         description="TutorSafe 是家教信息透明化平台。我们把互助社区、价格参考、经验库、发布求助与搜索放在一起，让家教双方在正式沟通前先看见更清楚的信息。"
-        imageName="about-tutorsafe.jpg"
+        fileName="about-tutorsafe.jpg"
         imageAlt="温暖桌面和学习资料"
+        purpose="TutorSafe 品牌介绍"
       />
 
       <div className="mt-16 grid gap-7 lg:grid-cols-3">

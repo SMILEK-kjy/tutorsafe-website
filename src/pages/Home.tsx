@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HomePreviewColumns from "../components/HomePreviewColumns";
+import ImageSlot from "../components/ImageSlot";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { stats, testimonials } from "../data/mockData";
-import { getImageSrc } from "../utils/images";
 
 const slides = [
   {
@@ -25,7 +25,7 @@ const slides = [
     subtitle: "开放首页活动位、城市行情专题与内容共创，让教育信息被更清楚地展示。",
     button: "查看合作方式",
     to: "/partnership",
-    image: "home-business-cooperation.jpg",
+    image: "home-preview-experience.jpg",
     badge: "活动位 / 合作位"
   }
 ];
@@ -43,7 +43,13 @@ function BusinessCarousel() {
   return (
     <section className="container-page section-gap">
       <div className="relative min-h-[380px] overflow-hidden rounded-[30px] bg-linen text-paper shadow-[0_24px_70px_rgba(86,62,38,0.12)]">
-        <img className="absolute inset-0 h-full w-full scale-[1.01] object-cover" src={getImageSrc(slide.image)} alt="" />
+        <ImageSlot
+          fileName={slide.image}
+          alt=""
+          purpose={slide.title}
+          size="1600 × 900"
+          className="absolute inset-0 h-full w-full scale-[1.01] object-cover"
+        />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(79,66,55,0.88),rgba(125,96,68,0.56),rgba(251,247,239,0.12))]" />
         <div className="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_80%_40%,rgba(251,247,239,0.28),transparent_48%)]" />
         <div className="relative flex min-h-[380px] max-w-2xl flex-col justify-center p-8 md:p-12">
@@ -275,10 +281,10 @@ export default function Home() {
         </div>
         <div className="relative">
           <SoftImageFrame
-            src={getImageSrc("hero-study-desk.jpg")}
+            fileName="hero-study-desk.jpg"
             alt="温暖书桌、书本、便签和咖啡杯"
-            placeholderName="hero-study-desk.jpg"
-            suggestedSize="1920 × 1080"
+            purpose="首页首屏书桌场景"
+            size="1920 × 1080"
             variant="hero"
             fade="left"
           />
@@ -317,10 +323,10 @@ export default function Home() {
           {identityEntries.map((item) => (
             <Link className="group rounded-[24px] border border-coffee/10 bg-white/70 p-5 shadow-soft transition hover:-translate-y-0.5 hover:bg-white" to={item.to} key={item.title}>
               <SoftImageFrame
-                src={getImageSrc(item.image)}
+                fileName={item.image}
                 alt={item.title}
-                placeholderName={item.image}
-                suggestedSize="1200 × 900"
+                purpose={item.title}
+                size="1200 × 900"
                 variant="card"
                 className="shadow-none"
               />
@@ -348,10 +354,10 @@ export default function Home() {
             </p>
             <div className="mt-8">
               <SoftImageFrame
-                src={getImageSrc("home-business-cooperation.jpg")}
+                fileName="home-entry-independent-teacher.jpg"
                 alt="TutorSafe 平台服务与合作展示"
-                placeholderName="home-business-cooperation.jpg"
-                suggestedSize="1400 × 860"
+                purpose="平台服务与合作展示"
+                size="1400 × 860"
                 variant="card"
                 className="shadow-none"
               />

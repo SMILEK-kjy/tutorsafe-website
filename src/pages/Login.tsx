@@ -2,7 +2,6 @@ import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
-import { getImageSrc } from "../utils/images";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -20,10 +19,10 @@ export default function Login() {
     <section className="container-page section-gap">
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]">
         <SoftImageFrame
-          src={getImageSrc("login-study-corner.jpg")}
+          fileName="hero-study-desk.jpg"
           alt="登录页学习角落"
-          placeholderName="login-study-corner.jpg"
-          suggestedSize="1200 × 900"
+          purpose="登录后查看个人记录"
+          size="1200 × 900"
           variant="pageHero"
           fade="left"
         />

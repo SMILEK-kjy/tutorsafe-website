@@ -1,17 +1,18 @@
 import { ReactNode } from "react";
-import { getImageSrc } from "../utils/images";
 import SoftImageFrame from "./SoftImageFrame";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   description: string;
-  imageName: string;
+  fileName: string;
   imageAlt: string;
+  purpose?: string;
+  size?: string;
   children?: ReactNode;
 }
 
-export default function PageHero({ eyebrow, title, description, imageName, imageAlt, children }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, description, fileName, imageAlt, purpose, size = "1600 × 1050", children }: PageHeroProps) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr]">
       <div>
@@ -21,10 +22,10 @@ export default function PageHero({ eyebrow, title, description, imageName, image
         {children && <div className="mt-7">{children}</div>}
       </div>
       <SoftImageFrame
-        src={getImageSrc(imageName)}
+        fileName={fileName}
         alt={imageAlt}
-        placeholderName={imageName}
-        suggestedSize="1600 × 1050"
+        purpose={purpose}
+        size={size}
         variant="pageHero"
         fade="left"
       />

@@ -74,8 +74,9 @@ export default function CreatePost() {
         eyebrow="Create Post"
         title="发布家教信息求助"
         description="把价格、试课、需求和沟通信息写清楚，社区里的用户才能给出更有参考价值的补充视角。"
-        imageName="create-post-hero.jpg"
+        fileName="create-post-hero.jpg"
         imageAlt="发布求助前整理桌面信息"
+        purpose="发布求助前整理信息"
       />
 
       <div className="mt-10 grid gap-6 rounded-[24px] bg-sage/50 p-6 md:grid-cols-[1fr_auto] md:items-center">

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { libraryContents, mockPosts, priceItems } from "../data/mockData";
-import { getImageSrc } from "../utils/images";
 import SoftImageFrame from "./SoftImageFrame";
 
 const Icon = ({ type }: { type: "price" | "community" | "article" }) => {
@@ -37,10 +36,10 @@ export default function HomePreviewColumns() {
       <div className="grid gap-7 lg:grid-cols-3">
         <div className="soft-card p-6">
           <SoftImageFrame
-            src={getImageSrc("home-preview-price.jpg")}
+            fileName="home-preview-price.jpg"
             alt="价格参考预览"
-            placeholderName="home-preview-price.jpg"
-            suggestedSize="1200 × 760"
+            purpose="价格参考预览"
+            size="1200 × 760"
             variant="card"
             className="mb-6 shadow-none"
           />
@@ -64,10 +63,10 @@ export default function HomePreviewColumns() {
 
         <div className="soft-card p-6">
           <SoftImageFrame
-            src={getImageSrc("home-preview-community.jpg")}
+            fileName="home-preview-community.jpg"
             alt="互助社区预览"
-            placeholderName="home-preview-community.jpg"
-            suggestedSize="1200 × 760"
+            purpose="互助社区预览"
+            size="1200 × 760"
             variant="card"
             className="mb-6 shadow-none"
           />
@@ -91,10 +90,10 @@ export default function HomePreviewColumns() {
 
         <div className="soft-card p-6">
           <SoftImageFrame
-            src={getImageSrc("home-preview-experience.jpg")}
+            fileName="home-preview-experience.jpg"
             alt="经验库预览"
-            placeholderName="home-preview-experience.jpg"
-            suggestedSize="1200 × 760"
+            purpose="经验库预览"
+            size="1200 × 760"
             variant="card"
             className="mb-6 shadow-none"
           />

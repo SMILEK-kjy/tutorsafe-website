@@ -44,8 +44,9 @@ export default function IndependentTeachers() {
         eyebrow="Independent Teachers"
         title="独立教师展示"
         description="面向长期从事家教、学科辅导或教学内容沉淀的独立教师，提供信息展示、经验沉淀和增值曝光服务。"
-        imageName="independent-teacher-hero.jpg"
+        fileName="independent-teacher-hero.jpg"
         imageAlt="独立教师展示资料"
+        purpose="独立教师展示场景"
       >
         <p className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
           TutorSafe 只提供信息展示、站内沟通与内容呈现，不提供家教交易撮合，也不处理课时费、押金、订单或履约。
