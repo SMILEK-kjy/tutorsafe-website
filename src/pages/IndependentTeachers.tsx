@@ -4,8 +4,8 @@ import PageHero from "../components/PageHero";
 import { useAuth } from "../context/AuthContext";
 import { createCommunicationIntent, saveServiceApplication } from "../utils/storage";
 
-const showcaseItems = ["教学方向与适合年级", "过往教学经验沉淀", "价格参考说明", "经验文章与课后反馈样例"];
-const serviceItems = ["教师主页展示升级", "城市 / 科目页面展示机会", "经验文章整理与展示", "专题内容共创入口"];
+const showcaseItems = ["教学方向与适合年级", "过往教学经验沉淀", "价格参考说明", "经验内容与课后反馈样例"];
+const serviceItems = ["教师主页展示升级", "城市 / 科目页面展示机会", "经验内容整理与展示", "专题内容共创入口"];
 const teacherSamples = ["高中语文写作方向", "初中数学同步巩固", "小学英语阅读习惯"];
 
 export default function IndependentTeachers() {
@@ -75,7 +75,7 @@ export default function IndependentTeachers() {
             <p className="tag w-fit">展示样例 {index + 1}</p>
             <h3 className="mt-5 font-display text-2xl text-umber">{title}</h3>
             <p className="mt-4 text-sm leading-7 text-coffee">
-              展示教学方向、适合人群、经验文章和沟通前参考信息，不展示个人私密联系方式。
+              展示教学方向、适合人群、经验内容和沟通前参考信息，不展示个人私密联系方式。
             </p>
             <button className="btn-primary mt-6 w-full" type="button" onClick={() => handleTeacherIntent(title)}>发起了解</button>
             <p className="mt-3 text-xs leading-6 text-coffee/70">仅用于站内信息确认，不代表预约或交易。</p>

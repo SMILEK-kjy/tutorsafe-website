@@ -6,7 +6,7 @@ export default function About() {
       <PageHero
         eyebrow="About"
         title="关于 TutorSafe"
-        description="TutorSafe 是家教信息透明化平台。我们把互助社区、价格参考、家教经验库、发布求助与搜索放在一起，让家教双方在正式沟通前先看见更清楚的信息。"
+        description="TutorSafe 是家教信息透明化平台。我们把互助社区、价格参考、经验库、发布求助与搜索放在一起，让家教双方在正式沟通前先看见更清楚的信息。"
         imageName="about-tutorsafe.jpg"
         imageAlt="温暖桌面和学习资料"
       />
@@ -21,7 +21,7 @@ export default function About() {
         <div className="soft-card p-7">
           <h2 className="font-display text-2xl text-umber">我们提供</h2>
           <ul className="mt-5 space-y-3 text-coffee">
-            {["互助社区", "站内沟通", "价格参考", "家教经验库", "发布求助", "搜索"].map((item) => <li key={item}>· {item}</li>)}
+            {["互助社区", "站内沟通", "价格参考", "经验库", "发布求助", "搜索"].map((item) => <li key={item}>· {item}</li>)}
           </ul>
         </div>
         <div className="soft-card p-7">

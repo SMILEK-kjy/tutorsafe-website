@@ -58,12 +58,17 @@ export interface PriceItem {
 export interface Article {
   id: string;
   title: string;
+  contentType?: "免费经验" | "高级教学包";
   category: string;
   targetUser: string;
   readingTime: string;
   solvedProblem: string;
   summary: string;
   coverImage: string;
+  isPaid?: boolean;
+  contentDirection?: string;
+  useCase?: string;
+  catalog?: string[];
   content: {
     intro: string;
     sections: {

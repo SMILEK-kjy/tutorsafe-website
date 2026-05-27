@@ -3,7 +3,7 @@ import PageHero from "../components/PageHero";
 import { saveServiceApplication } from "../utils/storage";
 
 const partnerTypes = ["家教机构", "教育品牌", "教育工具", "学习用品品牌", "校园社群", "内容平台"];
-const cooperationWays = ["首页活动位", "城市行情专题", "经验库内容共创", "教学经验包联合发布", "独立教师展示合作", "品牌露出"];
+const cooperationWays = ["首页活动位", "城市行情专题", "经验库内容共创", "高级教学包联合发布", "独立教师展示合作", "品牌露出"];
 
 const plans = [
   {

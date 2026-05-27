@@ -116,17 +116,17 @@ const identityEntries = [
 const businessServices = [
   {
     title: "独立教师增值曝光",
-    description: "为长期教学者提供主页展示、经验文章沉淀和城市 / 科目页面展示机会。",
+    description: "为长期教学者提供主页展示、经验内容沉淀和城市 / 科目页面展示机会。",
     button: "了解展示方案",
     to: "/independent-teachers",
     tone: "text-[#a9653f]",
     bg: "bg-[#f4dfcf]"
   },
   {
-    title: "高级教学经验包",
+    title: "高级教学包",
     description: "围绕高中语文、初中数学、作文反馈等方向沉淀更专业的教学经验内容。",
-    button: "查看教学经验包",
-    to: "/teaching-packs",
+    button: "查看高级教学包",
+    to: "/experience-library?tab=paid",
     tone: "text-goldbrown",
     bg: "bg-linen"
   },

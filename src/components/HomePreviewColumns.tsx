@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { articles, mockPosts, priceItems } from "../data/mockData";
+import { libraryContents, mockPosts, priceItems } from "../data/mockData";
 import { getImageSrc } from "../utils/images";
 import SoftImageFrame from "./SoftImageFrame";
 
@@ -92,7 +92,7 @@ export default function HomePreviewColumns() {
         <div className="soft-card p-6">
           <SoftImageFrame
             src={getImageSrc("home-preview-experience.jpg")}
-            alt="家教经验库预览"
+            alt="经验库预览"
             placeholderName="home-preview-experience.jpg"
             suggestedSize="1200 × 760"
             variant="card"
@@ -101,19 +101,19 @@ export default function HomePreviewColumns() {
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <Icon type="article" />
-              <h2 className="font-display text-2xl text-umber">家教经验库预览</h2>
+              <h2 className="font-display text-2xl text-umber">经验库预览</h2>
             </div>
             <Link className="text-xs font-medium text-moss" to="/experience-library">进入经验库 →</Link>
           </div>
           <div className="mt-6 divide-y divide-coffee/10">
-            {articles.slice(0, 4).map((article) => (
+            {[...libraryContents.slice(0, 2), ...libraryContents.filter((article) => article.contentType === "高级教学包").slice(0, 2)].map((article) => (
               <Link className="flex gap-4 py-3 text-sm hover:text-moss" key={article.id} to={`/experience-library/${article.id}`}>
                 <span className="flex-1 font-medium text-umber">{article.title}</span>
-                <span className="shrink-0 text-xs text-coffee/60">{article.readingTime}</span>
+                <span className="shrink-0 text-xs text-coffee/60">{article.contentType ?? "免费经验"}</span>
               </Link>
             ))}
           </div>
-          <Link className="mt-5 inline-flex text-sm font-medium text-moss" to="/experience-library">查看更多经验文章 →</Link>
+          <Link className="mt-5 inline-flex text-sm font-medium text-moss" to="/experience-library">进入经验库 →</Link>
         </div>
       </div>
     </section>

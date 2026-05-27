@@ -442,7 +442,129 @@ export const articles: Article[] = [
   }
 ];
 
-export const categories = ["全部", "家教方经验", "家长方经验", "价格沟通", "试课沟通", "需求模板", "自我介绍", "课后反馈"];
+export const advancedTeachingPacks: Article[] = [
+  {
+    id: "pack-high-school-chinese",
+    title: "高中语文教学经验包",
+    contentType: "高级教学包",
+    category: "高级教学包",
+    targetUser: "长期家教 / 独立教师",
+    readingTime: "样例 6 分钟",
+    solvedProblem: "高中语文辅导容易停留在泛泛建议，缺少可复用的课前诊断和作文反馈结构。",
+    summary: "围绕阅读理解、作文反馈、素材积累和课后复盘，整理一套可沉淀的教学内容框架。",
+    coverImage: "teaching-pack-hero.jpg",
+    isPaid: true,
+    contentDirection: "高中语文｜作文反馈｜阅读诊断",
+    useCase: "适合希望系统化整理高中语文家教内容的长期教学者。",
+    catalog: ["课前诊断问题清单", "作文批改反馈结构", "阅读题型讲解路径", "课后复盘记录样例"],
+    content: {
+      intro: "这是高级教学包的免费样例部分，用于展示内容产品结构。完整内容在当前原型中仅支持模拟解锁和获取意向记录。",
+      sections: [
+        {
+          title: "免费样例：先建立作文反馈框架",
+          paragraphs: ["作文反馈不宜只写“多积累素材”。更清楚的方式是先拆成审题、结构、论据、语言和修改动作五个维度。"],
+          tips: ["审题是否抓住任务", "段落结构是否稳定", "修改动作是否具体"]
+        },
+        {
+          title: "目录预览",
+          paragraphs: ["完整内容会继续展开阅读诊断、素材卡片、课堂推进节奏和课后反馈模板。"]
+        }
+      ],
+      conclusion: "高级教学包只展示内容产品能力，不构成交易闭环、效果承诺或真实履约。"
+    }
+  },
+  {
+    id: "pack-junior-math-trial",
+    title: "初中数学试课设计包",
+    contentType: "高级教学包",
+    category: "高级教学包",
+    targetUser: "大学生家教 / 独立教师",
+    readingTime: "样例 5 分钟",
+    solvedProblem: "试课目标不清楚，容易把一次试课做成临时讲题。",
+    summary: "提供初中数学试课前诊断、课堂结构、错题记录和试课后反馈样例。",
+    coverImage: "price-notebook-calculator.jpg",
+    isPaid: true,
+    contentDirection: "初中数学｜试课设计｜错题诊断",
+    useCase: "适合第一次准备初中数学试课，或希望提高试课信息完整度的家教。",
+    catalog: ["试课前确认清单", "60 分钟试课结构", "错题分类记录表", "试课后反馈模板"],
+    content: {
+      intro: "这份样例展示如何把初中数学试课拆成诊断、讲解、练习和反馈四段，避免只靠临场发挥。",
+      sections: [
+        {
+          title: "免费样例：60 分钟试课结构",
+          paragraphs: ["前 10 分钟确认基础与教材，20 分钟讲一个典型题型，20 分钟看学生独立练习，最后 10 分钟做反馈和后续建议。"]
+        },
+        {
+          title: "目录预览",
+          paragraphs: ["完整内容会包含不同基础学生的试课安排、常见错因判断和家长反馈话术。"]
+        }
+      ],
+      conclusion: "模拟解锁仅用于原型展示，不生成履约记录，也不处理资金。"
+    }
+  },
+  {
+    id: "pack-primary-english",
+    title: "小学英语启蒙沟通包",
+    contentType: "高级教学包",
+    category: "高级教学包",
+    targetUser: "家长 / 长期家教",
+    readingTime: "样例 4 分钟",
+    solvedProblem: "启蒙类需求容易描述成“提高英语”，缺少可沟通的目标和材料。",
+    summary: "整理阅读习惯、词汇积累、口语陪练和家长期望确认的沟通结构。",
+    coverImage: "parent-student-notes.jpg",
+    isPaid: true,
+    contentDirection: "小学英语｜启蒙沟通｜阅读习惯",
+    useCase: "适合家长和家教在正式沟通前明确启蒙目标和上课材料。",
+    catalog: ["家长期望确认问题", "阅读材料准备清单", "课堂互动记录样例", "阶段反馈模板"],
+    content: {
+      intro: "小学英语启蒙更需要先确认材料、节奏和孩子接受度，而不是直接承诺结果。",
+      sections: [
+        {
+          title: "免费样例：先确认启蒙目标",
+          paragraphs: ["可以把目标拆成阅读兴趣、自然拼读、词汇积累和口语表达，分别确认当前状态。"]
+        },
+        {
+          title: "目录预览",
+          paragraphs: ["完整内容会提供家长需求问卷、绘本阅读记录和课后反馈结构。"]
+        }
+      ],
+      conclusion: "内容用于沟通参考，不包含交易型流程或履约安排。"
+    }
+  },
+  {
+    id: "pack-writing-feedback",
+    title: "作文批改反馈包",
+    contentType: "高级教学包",
+    category: "高级教学包",
+    targetUser: "语文家教 / 内容创作者",
+    readingTime: "样例 5 分钟",
+    solvedProblem: "作文批改反馈太散，学生和家长不知道下一次具体改什么。",
+    summary: "提供批改维度、反馈层级、修改建议和课后记录模板。",
+    coverImage: "experience-after-class-feedback.jpg",
+    isPaid: true,
+    contentDirection: "作文批改｜反馈模板｜课后记录",
+    useCase: "适合需要长期沉淀作文反馈样例的家教和独立教师。",
+    catalog: ["五维批改表", "学生可执行修改建议", "家长版反馈摘要", "长期作品跟踪记录"],
+    content: {
+      intro: "作文反馈的关键是让学生知道下一步动作，而不是只得到一个笼统评价。",
+      sections: [
+        {
+          title: "免费样例：反馈分成两层",
+          paragraphs: ["第一层告诉学生本次最需要改的地方，第二层给家长看本次训练目标和下次计划。"]
+        },
+        {
+          title: "目录预览",
+          paragraphs: ["完整内容会继续展示批改符号、反馈表和不同年级作文样例结构。"]
+        }
+      ],
+      conclusion: "当前仅为内容产品样例，可模拟解锁，不涉及资金处理。"
+    }
+  }
+];
+
+export const libraryContents: Article[] = [...articles.map((article) => ({ ...article, contentType: "免费经验" as const })), ...advancedTeachingPacks];
+
+export const categories = ["全部", "免费经验", "高级教学包", "家教方经验", "家长方经验", "价格沟通", "试课沟通", "需求模板", "自我介绍", "课后反馈", "独立教师"];
 
 export const cities = ["全部", "南昌", "杭州", "上海", "武汉", "广州", "成都", "北京", "南京", "西安", "厦门", "天津", "长沙"];
 export const schools = ["全部", "南昌大学", "浙江大学", "复旦大学", "武汉大学", "中山大学", "四川大学", "北京师范大学", "南京大学", "西安交通大学", "厦门大学", "天津大学", "湖南大学"];

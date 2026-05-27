@@ -1,28 +1,53 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ArticleCard from "../components/ArticleCard";
 import PageHero from "../components/PageHero";
-import { articles, categories } from "../data/mockData";
+import { advancedTeachingPacks, categories, libraryContents } from "../data/mockData";
+
+const templateItems = [
+  "家长需求描述模板",
+  "试课前确认清单",
+  "大学生自我介绍参考",
+  "课后反馈模板"
+];
 
 export default function ExperienceLibrary() {
-  const [category, setCategory] = useState("全部");
-  const visibleArticles = category === "全部" ? articles : articles.filter((article) => article.category === category);
+  const [params, setParams] = useSearchParams();
+  const initialCategory = params.get("tab") === "paid" ? "高级教学包" : "全部";
+  const [category, setCategory] = useState(initialCategory);
+  const visibleContents = libraryContents.filter((article) => {
+    const contentType = article.contentType ?? "免费经验";
+    if (category === "全部") return true;
+    if (category === "免费经验" || category === "高级教学包") return contentType === category;
+    return article.category === category || article.targetUser.includes(category);
+  });
+
+  const updateCategory = (item: string) => {
+    setCategory(item);
+    if (item === "高级教学包") setParams({ tab: "paid" });
+    else setParams({});
+  };
 
   return (
     <section className="container-page section-gap">
       <PageHero
         eyebrow="Experience Library"
-        title="家教经验库"
-        description="把零散经验整理成可参考的方法，帮助双方在沟通前先建立清楚的准备清单。"
+        title="经验库"
+        description="整理免费经验内容与高级教学包，帮助用户更清楚地了解家教沟通、教学设计和内容沉淀方法。"
         imageName="experience-library-hero.jpg"
         imageAlt="经验整理、笔记本和学习资料"
-      />
+      >
+        <div className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
+          经验库统一承接免费经验与高级教学包。基础内容免费开放，高级教学包仅支持原型内模拟解锁和获取意向记录，不接入资金处理。
+        </div>
+      </PageHero>
 
       <div className="mt-10 flex flex-wrap gap-2">
         {categories.map((item) => (
           <button
             className={`rounded-full px-4 py-2 text-sm transition ${category === item ? "bg-umber text-paper" : "bg-white/70 text-coffee hover:bg-cream"}`}
             key={item}
-            onClick={() => setCategory(item)}
+            onClick={() => updateCategory(item)}
             type="button"
           >
             {item}
@@ -31,10 +56,52 @@ export default function ExperienceLibrary() {
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        {visibleArticles.map((article) => (
+        {visibleContents.map((article) => (
           <ArticleCard article={article} key={article.id} />
         ))}
       </div>
+
+      <section className="mt-16">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Paid Samples</p>
+            <h2 className="title-section mt-3">高级教学包</h2>
+            <p className="mt-4 max-w-3xl leading-8 text-coffee">
+              高级教学包已合并在经验库中，作为教学方法、内容沉淀和独立教师资料整理的高级分区。
+            </p>
+          </div>
+          <button className="btn-secondary" type="button" onClick={() => updateCategory("高级教学包")}>只看高级教学包</button>
+        </div>
+        <div className="mt-8 grid gap-7 lg:grid-cols-2">
+          {advancedTeachingPacks.slice(0, 2).map((pack) => (
+            <ArticleCard article={pack} key={pack.id} compact />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16 rounded-[28px] bg-cream/70 p-7">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="eyebrow">Templates</p>
+            <h2 className="title-section mt-3">常用模板精选</h2>
+            <p className="mt-4 leading-8 text-coffee">
+              这些基础模板保持免费展示，用于帮助家长、学生和大学生家教在正式沟通前把信息整理清楚。
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {templateItems.map((item) => (
+              <div className="rounded-lg bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-[24px] border border-coffee/10 bg-white/70 p-7 text-sm leading-7 text-coffee shadow-soft">
+        <h2 className="font-display text-2xl text-umber">内容边界说明</h2>
+        <p className="mt-3">
+          基础经验内容免费开放，高级教学包用于展示 TutorSafe 的内容产品能力。当前原型不接入资金处理接口，不生成履约记录，也不提供交易型闭环。
+        </p>
+      </section>
     </section>
   );
 }

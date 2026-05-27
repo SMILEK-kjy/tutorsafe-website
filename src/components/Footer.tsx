@@ -3,7 +3,7 @@ import Logo from "./Logo";
 
 export default function Footer() {
   const supportLinks = [
-    { label: "教学经验包", to: "/teaching-packs" },
+    { label: "高级教学包", to: "/experience-library?tab=paid" },
     { label: "站内沟通", to: "/messages" },
     { label: "独立教师展示", to: "/independent-teachers" },
     { label: "增值曝光服务", to: "/independent-teachers" },
@@ -28,7 +28,7 @@ export default function Footer() {
             <Link to="/">首页</Link>
             <Link to="/community">互助社区</Link>
             <Link to="/price-reference">价格参考</Link>
-            <Link to="/experience-library">家教经验库</Link>
+            <Link to="/experience-library">经验库</Link>
             <Link to="/messages">站内沟通</Link>
             <Link to="/independent-teachers">独立教师</Link>
             <Link to="/about">关于我们</Link>

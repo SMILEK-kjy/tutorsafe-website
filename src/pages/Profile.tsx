@@ -3,9 +3,9 @@ import ArticleCard from "../components/ArticleCard";
 import PostCard from "../components/PostCard";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
-import { articles } from "../data/mockData";
+import { libraryContents } from "../data/mockData";
 import { getImageSrc } from "../utils/images";
-import { getAllMessageThreads, getAllPosts, getArticleFavorites, getCommentsMap, getFavorites, getStoredPosts } from "../utils/storage";
+import { getAllMessageThreads, getAllPosts, getArticleFavorites, getCommentsMap, getFavorites, getStoredPosts, getUnlockedPacks } from "../utils/storage";
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -39,7 +39,9 @@ export default function Profile() {
   const favoriteIds = getFavorites();
   const favoritePosts = getAllPosts().filter((post) => favoriteIds.includes(post.id));
   const favoriteArticleIds = getArticleFavorites();
-  const favoriteArticles = articles.filter((article) => favoriteArticleIds.includes(article.id));
+  const favoriteArticles = libraryContents.filter((article) => favoriteArticleIds.includes(article.id));
+  const unlockedPackIds = getUnlockedPacks();
+  const unlockedPacks = libraryContents.filter((article) => article.contentType === "高级教学包" && unlockedPackIds.includes(article.id));
   const comments = Object.values(getCommentsMap()).flat().filter((comment) => comment.authorId === user.id || comment.authorName === user.nickname);
   const messageThreads = getAllMessageThreads().slice(0, 4);
 
@@ -106,9 +108,16 @@ export default function Profile() {
         </section>
 
         <section>
-          <h2 className="font-display text-3xl text-umber">我的收藏文章</h2>
+          <h2 className="font-display text-3xl text-umber">我的收藏经验库内容</h2>
           <div className="mt-6 grid gap-7 lg:grid-cols-2">
-            {favoriteArticles.length ? favoriteArticles.map((article) => <ArticleCard article={article} compact key={article.id} />) : <p className="text-coffee">还没有收藏经验文章。</p>}
+            {favoriteArticles.length ? favoriteArticles.map((article) => <ArticleCard article={article} compact key={article.id} />) : <p className="text-coffee">还没有收藏经验库内容。</p>}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="font-display text-3xl text-umber">我的内容包</h2>
+          <div className="mt-6 grid gap-7 lg:grid-cols-2">
+            {unlockedPacks.length ? unlockedPacks.map((article) => <ArticleCard article={article} compact key={article.id} />) : <p className="text-coffee">还没有模拟解锁高级教学包。</p>}
           </div>
         </section>
 

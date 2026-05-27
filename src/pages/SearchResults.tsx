@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import PostCard from "../components/PostCard";
-import { articles, priceItems } from "../data/mockData";
+import { libraryContents, priceItems } from "../data/mockData";
 import { getAllPosts } from "../utils/storage";
 
 const includes = (source: string, keyword: string) => source.toLowerCase().includes(keyword.toLowerCase());
@@ -15,7 +15,17 @@ export default function SearchResults() {
   const prices = priceItems.filter((item) =>
     includes([item.city, item.school, item.grade, item.subject, item.priceRange, item.note].join(" "), keyword)
   );
-  const resultArticles = articles.filter((article) => includes([article.title, article.category, article.summary].join(" "), keyword));
+  const resultArticles = libraryContents.filter((article) =>
+    includes([
+      article.title,
+      article.category,
+      article.contentType ?? "免费经验",
+      article.targetUser,
+      article.summary,
+      article.contentDirection ?? "",
+      article.useCase ?? ""
+    ].join(" "), keyword)
+  );
   const isEmpty = !posts.length && !prices.length && !resultArticles.length;
 
   return (
@@ -23,7 +33,7 @@ export default function SearchResults() {
       <PageHero
         eyebrow="Search"
         title={`你正在搜索：“${keyword || "关键词"}”`}
-        description="搜索范围包括互助社区帖子、价格参考和家教经验文章。"
+        description="搜索范围包括互助社区帖子、价格参考、经验库内容和独立教师相关内容。"
         imageName="search-notes.jpg"
         imageAlt="搜索笔记和资料"
       />
@@ -52,11 +62,14 @@ export default function SearchResults() {
             </div>
           </section>
           <section>
-            <h2 className="font-display text-3xl text-umber">经验文章</h2>
+            <h2 className="font-display text-3xl text-umber">经验库内容</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {resultArticles.map((article) => (
                 <Link className="rounded-lg border border-coffee/10 bg-white/70 p-5 shadow-soft" to={`/experience-library/${article.id}`} key={article.id}>
-                  <p className="tag w-fit">{article.category}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <p className="tag w-fit">{article.contentType ?? "免费经验"}</p>
+                    <p className="tag w-fit">{article.category}</p>
+                  </div>
                   <h3 className="mt-4 text-xl font-medium text-umber">{article.title}</h3>
                   <p className="mt-2 text-sm text-coffee">{article.summary}</p>
                 </Link>
