@@ -1,4 +1,4 @@
-import type { Article, Post, PriceItem } from "../types";
+import type { Article, MessageThread, Post, PriceItem } from "../types";
 
 export const stats = [
   { value: "12,860+", label: "家教信息样本被整理" },
@@ -455,4 +455,71 @@ export const testimonials = [
   { role: "大学生家教", quote: "参考价格区间后，和家长沟通时心里更有底。" },
   { role: "家长", quote: "看了需求模板后，发现之前需求写得太模糊了。" },
   { role: "家教求职者", quote: "看完社区讨论后，知道试课前该问什么。" }
+];
+
+export const mockMessageThreads: MessageThread[] = [
+  {
+    id: "thread-demo-post",
+    participantName: "南风同学",
+    participantRole: "大学生家教",
+    sourceType: "社区帖子",
+    sourceTitle: "【南昌】初二数学家教，80元/小时是否合理？",
+    status: "信息确认中",
+    createdAt: "2026-05-18",
+    updatedAt: "2026-05-19",
+    messages: [
+      {
+        id: "message-demo-post-1",
+        threadId: "thread-demo-post",
+        sender: "system",
+        authorName: "TutorSafe",
+        content: "此会话仅用于正式交易前的信息确认。TutorSafe 不参与课时费、押金、订单或履约。",
+        createdAt: "2026-05-18 10:20"
+      },
+      {
+        id: "message-demo-post-2",
+        threadId: "thread-demo-post",
+        sender: "other",
+        authorName: "南风同学",
+        content: "我想确认一下试课时长和学生目前数学基础，方便判断报价参考是否合适。",
+        createdAt: "2026-05-18 10:22"
+      },
+      {
+        id: "message-demo-post-3",
+        threadId: "thread-demo-post",
+        sender: "me",
+        authorName: "我",
+        content: "可以先按 60 分钟试课准备，重点看计算和一次函数部分。",
+        createdAt: "2026-05-19 08:40"
+      }
+    ]
+  },
+  {
+    id: "thread-demo-teacher",
+    participantName: "高中语文写作方向",
+    participantRole: "独立教师展示",
+    sourceType: "独立教师展示",
+    sourceTitle: "独立教师展示样例",
+    status: "沟通意向",
+    createdAt: "2026-05-20",
+    updatedAt: "2026-05-20",
+    messages: [
+      {
+        id: "message-demo-teacher-1",
+        threadId: "thread-demo-teacher",
+        sender: "system",
+        authorName: "TutorSafe",
+        content: "你可以在这里了解展示信息、教学方向和沟通前需要补充的资料，但不要发送敏感个人信息。",
+        createdAt: "2026-05-20 14:10"
+      },
+      {
+        id: "message-demo-teacher-2",
+        threadId: "thread-demo-teacher",
+        sender: "other",
+        authorName: "高中语文写作方向",
+        content: "如果想进一步了解，可以先说明年级、教材版本和目前作文主要卡点。",
+        createdAt: "2026-05-20 14:12"
+      }
+    ]
+  }
 ];

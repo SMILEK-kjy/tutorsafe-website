@@ -1,16 +1,17 @@
 import { FormEvent, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import PostCard from "../components/PostCard";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { priceItems } from "../data/mockData";
 import { useAuth } from "../context/AuthContext";
 import type { Comment } from "../types";
 import { getImageSrc } from "../utils/images";
-import { addComment, getAllPosts, getComments, getFavorites, toggleFavorite } from "../utils/storage";
+import { addComment, createCommunicationIntent, getAllPosts, getComments, getFavorites, toggleFavorite } from "../utils/storage";
 
 export default function PostDetail() {
   const { postId } = useParams();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const posts = useMemo(() => getAllPosts(), []);
   const post = posts.find((item) => item.id === postId);
   const [favorites, setFavorites] = useState(() => getFavorites());
@@ -47,6 +48,18 @@ export default function PostDetail() {
     });
     setComments(next);
     setCommentText("");
+  };
+
+  const handleIntent = () => {
+    const thread = createCommunicationIntent({
+      participantName: post.authorName,
+      participantRole: post.role,
+      sourceType: "社区帖子",
+      sourceTitle: post.title,
+      fromName: user?.nickname ?? "访客用户",
+      note: `你好，我想基于这条帖子进一步确认信息：${post.city}${post.school}${post.grade}${post.subject}，主要想了解试课安排、需求细节和价格参考范围。`
+    });
+    navigate(`/messages?thread=${thread.id}`);
   };
 
   return (
@@ -138,6 +151,17 @@ export default function PostDetail() {
               {isFavorite ? "取消收藏" : "收藏帖子"}
             </button>
             <p className="mt-4 text-center text-sm text-coffee">当前收藏参考：{post.favoritesCount + (isFavorite ? 1 : 0)}</p>
+          </div>
+          <div className="soft-card p-6">
+            <h2 className="font-display text-2xl text-umber">站内沟通</h2>
+            <p className="mt-3 text-sm leading-7 text-coffee">
+              可发送沟通意向，用于正式交易前确认需求、价格参考和试课信息。
+            </p>
+            <button className="btn-primary mt-5 w-full" type="button" onClick={handleIntent}>发送沟通意向</button>
+            <Link className="btn-secondary mt-3 w-full" to="/messages">查看站内沟通</Link>
+            <p className="mt-4 text-xs leading-6 text-coffee/70">
+              TutorSafe 不参与家教交易，不处理课时费、押金、订单或履约。
+            </p>
           </div>
           <div className="soft-card p-6">
             <h2 className="font-display text-2xl text-umber">相似帖子推荐</h2>

@@ -9,6 +9,7 @@ import ExperienceLibrary from "./pages/ExperienceLibrary";
 import Home from "./pages/Home";
 import IndependentTeachers from "./pages/IndependentTeachers";
 import Login from "./pages/Login";
+import Messages from "./pages/Messages";
 import Partnership from "./pages/Partnership";
 import PostDetail from "./pages/PostDetail";
 import PriceReference from "./pages/PriceReference";
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/experience-library" element={<ExperienceLibrary />} />
           <Route path="/experience-library/:id" element={<ExperienceDetail />} />
           <Route path="/experience/:id" element={<ExperienceDetail />} />
+          <Route path="/messages" element={<Messages />} />
           <Route path="/independent-teachers" element={<IndependentTeachers />} />
           <Route path="/teaching-packs" element={<TeachingPacks />} />
           <Route path="/partnership" element={<Partnership />} />

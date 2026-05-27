@@ -1,5 +1,5 @@
-import { mockPosts } from "../data/mockData";
-import type { Comment, InfoTag, Post, User } from "../types";
+import { mockMessageThreads, mockPosts } from "../data/mockData";
+import type { Comment, CommunicationIntentDraft, InfoTag, MessageThread, Post, ThreadMessage, User } from "../types";
 
 const keys = {
   currentUser: "tutorsafe_current_user",
@@ -9,7 +9,8 @@ const keys = {
   articleFavorites: "tutorsafe_article_favorites",
   comments: "tutorsafe_comments",
   serviceApplications: "tutorsafe_service_applications",
-  unlockedPacks: "tutorsafe_unlocked_packs"
+  unlockedPacks: "tutorsafe_unlocked_packs",
+  messageThreads: "tutorsafe_message_threads"
 };
 
 export interface ServiceApplication {
@@ -97,6 +98,74 @@ export const toggleUnlockedPack = (packId: string) => {
   const next = unlocked.includes(packId) ? unlocked.filter((id) => id !== packId) : [packId, ...unlocked];
   write(keys.unlockedPacks, next);
   return next;
+};
+
+export const getStoredMessageThreads = () => read<MessageThread[]>(keys.messageThreads, []);
+export const getAllMessageThreads = () => {
+  const stored = getStoredMessageThreads();
+  const storedIds = new Set(stored.map((thread) => thread.id));
+  return [...stored, ...mockMessageThreads.filter((thread) => !storedIds.has(thread.id))];
+};
+
+export const createCommunicationIntent = (draft: CommunicationIntentDraft) => {
+  const now = new Date();
+  const timestamp = now.toISOString().slice(0, 16).replace("T", " ");
+  const date = now.toISOString().slice(0, 10);
+  const threadId = `thread-${Date.now()}`;
+  const systemMessage: ThreadMessage = {
+    id: `message-${Date.now()}-system`,
+    threadId,
+    sender: "system",
+    authorName: "TutorSafe",
+    content: "TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。",
+    createdAt: timestamp
+  };
+  const intentMessage: ThreadMessage = {
+    id: `message-${Date.now()}-intent`,
+    threadId,
+    sender: "me",
+    authorName: draft.fromName,
+    content: draft.note,
+    createdAt: timestamp
+  };
+  const thread: MessageThread = {
+    id: threadId,
+    participantName: draft.participantName,
+    participantRole: draft.participantRole,
+    sourceType: draft.sourceType,
+    sourceTitle: draft.sourceTitle,
+    status: "沟通意向",
+    createdAt: date,
+    updatedAt: date,
+    messages: [systemMessage, intentMessage]
+  };
+  write(keys.messageThreads, [thread, ...getStoredMessageThreads()]);
+  return thread;
+};
+
+export const addThreadMessage = (threadId: string, message: Omit<ThreadMessage, "id" | "threadId" | "createdAt">) => {
+  const now = new Date();
+  const timestamp = now.toISOString().slice(0, 16).replace("T", " ");
+  const date = now.toISOString().slice(0, 10);
+  const stored = getStoredMessageThreads();
+  const seedThread = mockMessageThreads.find((thread) => thread.id === threadId);
+  const target = stored.find((thread) => thread.id === threadId) ?? seedThread;
+  if (!target) return getAllMessageThreads();
+  const nextMessage: ThreadMessage = {
+    ...message,
+    id: `message-${Date.now()}`,
+    threadId,
+    createdAt: timestamp
+  };
+  const nextThread: MessageThread = {
+    ...target,
+    status: "信息确认中",
+    updatedAt: date,
+    messages: [...target.messages, nextMessage]
+  };
+  const nextStored = [nextThread, ...stored.filter((thread) => thread.id !== threadId)];
+  write(keys.messageThreads, nextStored);
+  return getAllMessageThreads();
 };
 
 export const calculateCompleteness = (values: Array<string | undefined>) => {

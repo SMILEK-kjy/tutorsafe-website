@@ -83,3 +83,35 @@ export interface Comment {
   content: string;
   createdAt: string;
 }
+
+export type MessageSender = "me" | "other" | "system";
+
+export interface ThreadMessage {
+  id: string;
+  threadId: string;
+  sender: MessageSender;
+  authorName: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface MessageThread {
+  id: string;
+  participantName: string;
+  participantRole: string;
+  sourceType: "社区帖子" | "独立教师展示" | "发布求助" | "平台服务咨询";
+  sourceTitle: string;
+  status: "沟通意向" | "信息确认中" | "已归档";
+  createdAt: string;
+  updatedAt: string;
+  messages: ThreadMessage[];
+}
+
+export interface CommunicationIntentDraft {
+  participantName: string;
+  participantRole: string;
+  sourceType: MessageThread["sourceType"];
+  sourceTitle: string;
+  fromName: string;
+  note: string;
+}

@@ -5,7 +5,7 @@ import SoftImageFrame from "../components/SoftImageFrame";
 import { useAuth } from "../context/AuthContext";
 import { articles } from "../data/mockData";
 import { getImageSrc } from "../utils/images";
-import { getAllPosts, getArticleFavorites, getCommentsMap, getFavorites, getStoredPosts } from "../utils/storage";
+import { getAllMessageThreads, getAllPosts, getArticleFavorites, getCommentsMap, getFavorites, getStoredPosts } from "../utils/storage";
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -41,6 +41,7 @@ export default function Profile() {
   const favoriteArticleIds = getArticleFavorites();
   const favoriteArticles = articles.filter((article) => favoriteArticleIds.includes(article.id));
   const comments = Object.values(getCommentsMap()).flat().filter((comment) => comment.authorId === user.id || comment.authorName === user.nickname);
+  const messageThreads = getAllMessageThreads().slice(0, 4);
 
   return (
     <section className="container-page section-gap">
@@ -60,11 +61,36 @@ export default function Profile() {
             <h1 className="title-section mt-3">我的主页</h1>
             <p className="mt-4 text-coffee">{user.nickname}｜{user.role}｜{user.email}</p>
           </div>
-          <button className="btn-secondary" onClick={logout} type="button">退出登录</button>
+          <div className="flex flex-wrap gap-3">
+            <Link className="btn-primary" to="/messages">站内沟通</Link>
+            <button className="btn-secondary" onClick={logout} type="button">退出登录</button>
+          </div>
         </div>
       </div>
 
       <div className="mt-10 grid gap-10">
+        <section>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 className="font-display text-3xl text-umber">我的站内沟通</h2>
+              <p className="mt-3 text-sm text-coffee/70">用于正式交易前的信息确认，不包含订单、押金或课时费处理。</p>
+            </div>
+            <Link className="btn-secondary" to="/messages">查看全部沟通</Link>
+          </div>
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            {messageThreads.map((thread) => (
+              <Link className="soft-card p-5 transition hover:bg-white" key={thread.id} to={`/messages?thread=${thread.id}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-medium text-umber">{thread.participantName}</p>
+                  <span className="tag shrink-0">{thread.status}</span>
+                </div>
+                <p className="mt-2 text-xs text-moss">{thread.sourceType}｜{thread.participantRole}</p>
+                <p className="mt-3 text-sm leading-7 text-coffee">{thread.sourceTitle}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section>
           <h2 className="font-display text-3xl text-umber">我的发布</h2>
           <div className="mt-6 grid gap-7 lg:grid-cols-2">

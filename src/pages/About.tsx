@@ -21,7 +21,7 @@ export default function About() {
         <div className="soft-card p-7">
           <h2 className="font-display text-2xl text-umber">我们提供</h2>
           <ul className="mt-5 space-y-3 text-coffee">
-            {["互助社区", "价格参考", "家教经验库", "发布求助", "搜索"].map((item) => <li key={item}>· {item}</li>)}
+            {["互助社区", "站内沟通", "价格参考", "家教经验库", "发布求助", "搜索"].map((item) => <li key={item}>· {item}</li>)}
           </ul>
         </div>
         <div className="soft-card p-7">
@@ -35,6 +35,7 @@ export default function About() {
       <div className="mt-10 rounded-[24px] bg-cream/70 p-7 text-coffee">
         <h2 className="font-display text-2xl text-umber">平台服务咨询</h2>
         <p className="mt-3">联系我们：400-800-1024</p>
+        <p className="mt-3 text-sm leading-7 text-coffee">TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。</p>
         <p className="mt-2 text-sm text-coffee/70">400-800-1024 为原型展示号码，仅用于商务合作与平台服务咨询示意，不提供真实客服服务。</p>
       </div>
     </section>

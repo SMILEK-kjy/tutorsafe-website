@@ -4,6 +4,7 @@ import Logo from "./Logo";
 export default function Footer() {
   const supportLinks = [
     { label: "教学经验包", to: "/teaching-packs" },
+    { label: "站内沟通", to: "/messages" },
     { label: "独立教师展示", to: "/independent-teachers" },
     { label: "增值曝光服务", to: "/independent-teachers" },
     { label: "城市行情报告", to: "/price-reference" },
@@ -18,7 +19,7 @@ export default function Footer() {
         <div>
           <Logo inverted />
           <p className="mt-4 max-w-3xl text-sm leading-7 text-paper/80">
-            TutorSafe 当前为作品集原型官网，主要提供家教信息展示、价格参考、经验内容、独立教师展示与商务合作入口。
+            TutorSafe 当前为作品集原型官网，主要提供家教信息展示、价格参考、经验内容、站内沟通、独立教师展示与商务合作入口。
           </p>
         </div>
         <div>
@@ -28,6 +29,7 @@ export default function Footer() {
             <Link to="/community">互助社区</Link>
             <Link to="/price-reference">价格参考</Link>
             <Link to="/experience-library">家教经验库</Link>
+            <Link to="/messages">站内沟通</Link>
             <Link to="/independent-teachers">独立教师</Link>
             <Link to="/about">关于我们</Link>
           </div>
@@ -44,7 +46,7 @@ export default function Footer() {
         <div>
           <h2 className="font-display text-xl text-paper">声明 / 温馨提示</h2>
           <p className="mt-4 text-sm leading-7 text-paper/75">
-            TutorSafe 不提供家教交易撮合，不处理家长与教师之间的课时费、押金、订单或履约。平台商业化服务仅限信息展示、内容产品、增值曝光和品牌合作。
+            TutorSafe 仅提供信息展示与站内沟通服务，不提供家教交易撮合，不处理家长与教师之间的课时费、押金、订单或履约。平台商业化服务仅限信息展示、内容产品、增值曝光和品牌合作。
           </p>
           <p className="mt-3 text-sm leading-7 text-paper/75">
             400-800-1024 为原型展示号码，仅用于商务合作与平台服务咨询示意，不提供真实客服服务。

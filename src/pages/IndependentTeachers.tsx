@@ -1,11 +1,16 @@
 import { FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import { saveServiceApplication } from "../utils/storage";
+import { useAuth } from "../context/AuthContext";
+import { createCommunicationIntent, saveServiceApplication } from "../utils/storage";
 
 const showcaseItems = ["教学方向与适合年级", "过往教学经验沉淀", "价格参考说明", "经验文章与课后反馈样例"];
 const serviceItems = ["教师主页展示升级", "城市 / 科目页面展示机会", "经验文章整理与展示", "专题内容共创入口"];
+const teacherSamples = ["高中语文写作方向", "初中数学同步巩固", "小学英语阅读习惯"];
 
 export default function IndependentTeachers() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", contact: "", note: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -21,6 +26,18 @@ export default function IndependentTeachers() {
     setForm({ name: "", contact: "", note: "" });
   };
 
+  const handleTeacherIntent = (title: string) => {
+    const thread = createCommunicationIntent({
+      participantName: title,
+      participantRole: "独立教师展示",
+      sourceType: "独立教师展示",
+      sourceTitle: `${title}｜展示样例`,
+      fromName: user?.nickname ?? "访客用户",
+      note: `你好，我想先了解「${title}」的教学方向、适合年级、沟通前需要补充的信息和价格参考说明。`
+    });
+    navigate(`/messages?thread=${thread.id}`);
+  };
+
   return (
     <section className="container-page section-gap">
       <PageHero
@@ -31,7 +48,7 @@ export default function IndependentTeachers() {
         imageAlt="独立教师展示资料"
       >
         <p className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
-          TutorSafe 只提供信息展示与内容呈现，不提供家教交易撮合，也不承诺展示后的沟通结果。
+          TutorSafe 只提供信息展示、站内沟通与内容呈现，不提供家教交易撮合，也不处理课时费、押金、订单或履约。
         </p>
       </PageHero>
 
@@ -53,13 +70,15 @@ export default function IndependentTeachers() {
       </div>
 
       <div className="mt-10 grid gap-7 lg:grid-cols-3">
-        {["高中语文写作方向", "初中数学同步巩固", "小学英语阅读习惯"].map((title, index) => (
+        {teacherSamples.map((title, index) => (
           <div className="soft-card p-7" key={title}>
             <p className="tag w-fit">展示样例 {index + 1}</p>
             <h3 className="mt-5 font-display text-2xl text-umber">{title}</h3>
             <p className="mt-4 text-sm leading-7 text-coffee">
               展示教学方向、适合人群、经验文章和沟通前参考信息，不展示个人私密联系方式。
             </p>
+            <button className="btn-primary mt-6 w-full" type="button" onClick={() => handleTeacherIntent(title)}>发起了解</button>
+            <p className="mt-3 text-xs leading-6 text-coffee/70">仅用于站内信息确认，不代表预约或交易。</p>
           </div>
         ))}
       </div>

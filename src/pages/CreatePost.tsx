@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { useAuth } from "../context/AuthContext";
 import type { Post, PostType, UserRole } from "../types";
@@ -77,6 +77,16 @@ export default function CreatePost() {
         imageName="create-post-hero.jpg"
         imageAlt="发布求助前整理桌面信息"
       />
+
+      <div className="mt-10 grid gap-6 rounded-[24px] bg-sage/50 p-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <h2 className="font-display text-2xl text-umber">发布后可接收站内沟通意向</h2>
+          <p className="mt-3 text-sm leading-7 text-coffee">
+            站内沟通用于正式交易前确认需求、试课安排、价格参考和信息细节。TutorSafe 不参与课时费、押金、订单或履约。
+          </p>
+        </div>
+        <Link className="btn-secondary" to="/messages">查看站内沟通</Link>
+      </div>
 
       <form className="mt-10 grid gap-8" onSubmit={handleSubmit}>
         <div className="soft-card p-7">

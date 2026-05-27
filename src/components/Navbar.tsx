@@ -9,6 +9,7 @@ const navItems = [
   { label: "价格参考", to: "/price-reference" },
   { label: "家教经验库", to: "/experience-library" },
   { label: "发布求助", to: "/create-post" },
+  { label: "站内沟通", to: "/messages" },
   { label: "独立教师", to: "/independent-teachers" },
   { label: "合作", to: "/partnership" },
   { label: "关于我们", to: "/about" }
