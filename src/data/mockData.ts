@@ -1,0 +1,458 @@
+import type { Article, Post, PriceItem } from "../types";
+
+export const stats = [
+  { value: "12,860+", label: "家教信息样本被整理" },
+  { value: "560+", label: "价格参考样本被沉淀" },
+  { value: "2,180+", label: "家教沟通经验被收集" },
+  { value: "1,200+", label: "用户完成前期信息判断" }
+];
+
+export const mockPosts: Post[] = [
+  {
+    id: "post-nanchang-math",
+    title: "【南昌】初二数学家教，80元/小时是否合理？",
+    authorName: "南风同学",
+    role: "大学生家教",
+    type: "价格咨询",
+    city: "南昌",
+    school: "南昌大学",
+    subject: "数学",
+    grade: "初二",
+    hourlyRate: "80元/小时",
+    settlement: "课后结算",
+    trialLesson: "需要试课",
+    trialPaid: "试课收费",
+    location: "学生家附近",
+    frequency: "每周2次",
+    goal: "补基础与同步巩固",
+    studentLevel: "基础中等，计算容易出错",
+    specialRequirements: "希望先确认试课范围和作业量",
+    detail: "第一次接家教，对南昌大学周边初中数学价格不太确定，想听听大家的沟通经验。",
+    infoTag: "价格待确认",
+    completeness: 86,
+    commentsCount: 12,
+    favoritesCount: 18,
+    createdAt: "2026-05-16"
+  },
+  {
+    id: "post-hangzhou-trial",
+    title: "【杭州】第一次做家教，试课前应该确认什么？",
+    authorName: "栗子笔记",
+    role: "大学生家教",
+    type: "试课沟通",
+    city: "杭州",
+    school: "浙江大学",
+    subject: "英语",
+    grade: "初一",
+    hourlyRate: "120元/小时",
+    settlement: "按次结算",
+    trialLesson: "需要试课",
+    trialPaid: "试课收费待沟通",
+    location: "图书馆附近",
+    frequency: "每周1-2次",
+    goal: "提升阅读理解和语法基础",
+    studentLevel: "单词量偏弱",
+    specialRequirements: "希望了解家长期望与教材版本",
+    detail: "家长说想先试课，但没有说明试课时长和是否收费，想知道通常要先问清楚哪些细节。",
+    infoTag: "试课信息待补充",
+    completeness: 82,
+    commentsCount: 21,
+    favoritesCount: 31,
+    createdAt: "2026-05-12"
+  },
+  {
+    id: "post-shanghai-price",
+    title: "【上海】高中数学家教报价200元/小时正常吗？",
+    authorName: "海盐纸条",
+    role: "家长",
+    type: "价格咨询",
+    city: "上海",
+    school: "复旦大学",
+    subject: "数学",
+    grade: "高一",
+    hourlyRate: "200元/小时",
+    settlement: "月结",
+    trialLesson: "可安排试课",
+    trialPaid: "试课收费",
+    location: "线上或到家",
+    frequency: "每周2次",
+    goal: "函数和解析几何查漏补缺",
+    studentLevel: "校内成绩波动较大",
+    specialRequirements: "希望老师能复盘每次课内容",
+    detail: "看了几位同学的报价，区间差别比较大，想参考复旦周边高中数学的大致行情。",
+    infoTag: "信息较完整",
+    completeness: 92,
+    commentsCount: 18,
+    favoritesCount: 26,
+    createdAt: "2026-05-08"
+  },
+  {
+    id: "post-guangzhou-demand",
+    title: "【广州】家长需求描述很模糊，应该怎么沟通？",
+    authorName: "橙子备忘",
+    role: "大学生家教",
+    type: "需求判断",
+    city: "广州",
+    school: "中山大学",
+    subject: "物理",
+    grade: "初三",
+    hourlyRate: "110元/小时",
+    settlement: "按次结算",
+    trialLesson: "暂未说明",
+    trialPaid: "暂未说明",
+    location: "地铁沿线",
+    frequency: "每周2次",
+    goal: "中考前查漏补缺",
+    studentLevel: "只说基础一般",
+    specialRequirements: "需求细节待补充",
+    detail: "家长只说想提一提物理，没有说明当前分数、教材版本和薄弱章节，想问问怎么进一步沟通。",
+    infoTag: "需求描述待完善",
+    completeness: 71,
+    commentsCount: 9,
+    favoritesCount: 15,
+    createdAt: "2026-05-06"
+  },
+  {
+    id: "post-wuhan-template",
+    title: "【武汉】家长发布初中数学需求时应该写哪些信息？",
+    authorName: "江城便签",
+    role: "家长",
+    type: "模板求助",
+    city: "武汉",
+    school: "武汉大学",
+    subject: "数学",
+    grade: "初一",
+    hourlyRate: "90元/小时",
+    settlement: "课后结算",
+    trialLesson: "想先试课",
+    trialPaid: "待沟通",
+    location: "学校周边",
+    frequency: "每周1次",
+    goal: "适应初中数学节奏",
+    studentLevel: "小学基础较好，应用题不稳定",
+    specialRequirements: "希望老师耐心梳理错题",
+    detail: "准备写一份需求说明，想让信息完整一些，避免来回补充。",
+    infoTag: "信息待补充",
+    completeness: 78,
+    commentsCount: 7,
+    favoritesCount: 11,
+    createdAt: "2026-04-28"
+  },
+  {
+    id: "post-chengdu-feedback",
+    title: "【成都】课后反馈应该怎么写才清楚？",
+    authorName: "白茶课表",
+    role: "大学生家教",
+    type: "经验分享",
+    city: "成都",
+    school: "四川大学",
+    subject: "英语",
+    grade: "小学五年级",
+    hourlyRate: "90元/小时",
+    settlement: "周结",
+    trialLesson: "已试课",
+    trialPaid: "试课收费",
+    location: "家附近",
+    frequency: "每周2次",
+    goal: "单词与阅读习惯",
+    studentLevel: "阅读速度慢",
+    specialRequirements: "课后希望有简短反馈",
+    detail: "分享一个我现在使用的课后反馈结构，也想看看大家还有没有更清楚的写法。",
+    infoTag: "信息较完整",
+    completeness: 90,
+    commentsCount: 16,
+    favoritesCount: 42,
+    createdAt: "2026-04-20"
+  }
+];
+
+export const priceItems: PriceItem[] = [
+  { id: "price-1", city: "南昌", school: "南昌大学", grade: "初中", subject: "数学", priceRange: "70-110元/小时", settlement: "课后结算", note: "适合同步巩固与基础提升" },
+  { id: "price-2", city: "杭州", school: "浙江大学", grade: "初中", subject: "英语", priceRange: "100-150元/小时", settlement: "按次结算", note: "试课信息通常需提前确认" },
+  { id: "price-3", city: "上海", school: "复旦大学", grade: "高中", subject: "数学", priceRange: "150-230元/小时", settlement: "月结或按次", note: "高年级与竞赛方向价格差异较大" },
+  { id: "price-4", city: "武汉", school: "武汉大学", grade: "初中", subject: "数学", priceRange: "80-130元/小时", settlement: "课后结算", note: "学校周边样本较集中" },
+  { id: "price-5", city: "广州", school: "中山大学", grade: "初中", subject: "物理", priceRange: "90-150元/小时", settlement: "按次结算", note: "中考前短期辅导需明确频率" },
+  { id: "price-6", city: "成都", school: "四川大学", grade: "小学", subject: "英语", priceRange: "70-120元/小时", settlement: "周结", note: "阅读习惯与口语陪练价格接近" },
+  { id: "price-7", city: "北京", school: "北京师范大学", grade: "高中", subject: "英语", priceRange: "160-260元/小时", settlement: "月结", note: "需提前确认教材版本与目标" },
+  { id: "price-8", city: "南京", school: "南京大学", grade: "初中", subject: "语文", priceRange: "90-150元/小时", settlement: "课后结算", note: "作文与阅读方向需要说明" },
+  { id: "price-9", city: "西安", school: "西安交通大学", grade: "高中", subject: "物理", priceRange: "120-190元/小时", settlement: "按次结算", note: "高一高二差异明显" },
+  { id: "price-10", city: "厦门", school: "厦门大学", grade: "初中", subject: "化学", priceRange: "90-140元/小时", settlement: "课后结算", note: "建议先确认章节进度" },
+  { id: "price-11", city: "天津", school: "天津大学", grade: "小学", subject: "数学", priceRange: "70-110元/小时", settlement: "周结", note: "启蒙与作业辅导需区分" },
+  { id: "price-12", city: "长沙", school: "湖南大学", grade: "高中", subject: "数学", priceRange: "120-190元/小时", settlement: "按次结算", note: "试课时长建议提前说明" }
+];
+
+export const articles: Article[] = [
+  {
+    id: "article-1",
+    title: "第一次做家教，试课前要问清楚什么？",
+    category: "试课沟通",
+    targetUser: "大学生家教",
+    readingTime: "3分钟",
+    solvedProblem: "试课前信息不完整，不知道该先确认哪些细节。",
+    summary: "从学生基础、上课安排、试课收费到家长期待，整理第一次沟通前的确认清单。",
+    coverImage: "experience-article-1.jpg",
+    content: {
+      intro: "第一次试课前，很多问题最好提前确认清楚。这样不仅能减少误会，也能帮助双方判断是否适合继续沟通。",
+      sections: [
+        {
+          title: "先确认学生基础",
+          paragraphs: ["可以询问目前年级、近期成绩、薄弱章节、是否有考试目标等。基础信息越清楚，试课内容越容易安排。"],
+          tips: ["近期一次考试或作业情况", "目前使用的教材版本", "最想先解决的章节"]
+        },
+        {
+          title: "确认上课频率和地点",
+          paragraphs: ["包括每周几次、每次多久、线上还是线下、通勤是否方便等。频率和地点会直接影响备课节奏。"]
+        },
+        {
+          title: "确认试课是否收费",
+          paragraphs: ["试课是否收费、如何结算、是否需要提前备课，都应提前沟通。不要等试课结束后再讨论费用。"]
+        },
+        {
+          title: "确认家长期待",
+          paragraphs: ["家长希望补基础、陪伴作业还是查漏补缺，不同目标会影响备课方式，也会影响双方对效果的理解。"]
+        }
+      ],
+      conclusion: "试课前的沟通不是为了判断对错，而是让双方信息更清楚。"
+    }
+  },
+  {
+    id: "article-2",
+    title: "家长发布需求时，应该写清楚哪些信息？",
+    category: "需求模板",
+    targetUser: "家长",
+    readingTime: "4分钟",
+    solvedProblem: "需求描述太笼统，导致沟通来回补充。",
+    summary: "把年级、教材、薄弱章节、时间安排和期望目标写清楚，减少后续反复补充。",
+    coverImage: "experience-article-2.jpg",
+    content: {
+      intro: "一条清楚的家教需求，不需要写得很长，但需要让对方快速判断是否适合继续沟通。",
+      sections: [
+        {
+          title: "先写清基础信息",
+          paragraphs: ["年级、科目、教材版本、所在城市和大致上课地点，是双方判断匹配度的基础。"]
+        },
+        {
+          title: "描述孩子当前状态",
+          paragraphs: ["与其只写“基础一般”，不如补充近期成绩、作业完成情况和明显薄弱点。"]
+        },
+        {
+          title: "写明时间和频率",
+          paragraphs: ["每周几次、每次多久、偏好工作日还是周末，都可以提前写在需求中。"]
+        },
+        {
+          title: "给出预算参考",
+          paragraphs: ["预算不是承诺成交价格，而是帮助双方判断是否在同一沟通区间。"]
+        }
+      ],
+      conclusion: "需求写清楚，后续沟通会更聚焦，也更容易获得有参考价值的回复。"
+    }
+  },
+  {
+    id: "article-3",
+    title: "家教报价太高或太低，应该怎么判断？",
+    category: "价格沟通",
+    targetUser: "大学生家教 / 家长",
+    readingTime: "4分钟",
+    solvedProblem: "只看到单个价格，无法判断是否合理。",
+    summary: "用城市、学校、年级、科目和上课方式拆解价格差异，避免只看单个数字。",
+    coverImage: "experience-article-3.jpg",
+    content: {
+      intro: "家教价格常常会因为城市、学校周边、科目、年级和上课方式不同而有明显差异。",
+      sections: [
+        {
+          title: "不要只看一个报价",
+          paragraphs: ["同样是初中数学，不同城市和学校周边的价格区间可能完全不同。先看一组相似样本会更稳。"]
+        },
+        {
+          title: "区分年级和科目难度",
+          paragraphs: ["高中理科、毕业年级和需要长期规划的科目，沟通重点通常会更多，价格区间也可能更高。"]
+        },
+        {
+          title: "把上课方式说清楚",
+          paragraphs: ["线上、线下、是否通勤、是否需要额外准备资料，都会影响双方对价格的理解。"]
+        },
+        {
+          title: "用区间而不是单点沟通",
+          paragraphs: ["初次沟通时可以参考价格区间，再结合具体需求讨论，不必一开始就把价格定死。"]
+        }
+      ],
+      conclusion: "价格判断更适合基于相似样本和需求细节，而不是凭感觉判断高低。"
+    }
+  },
+  {
+    id: "article-4",
+    title: "试课前双方需要确认的 8 个问题",
+    category: "试课沟通",
+    targetUser: "家教双方",
+    readingTime: "5分钟",
+    solvedProblem: "试课安排模糊，容易产生误解。",
+    summary: "围绕试课目标、材料准备、收费方式和反馈方式，建立清楚的沟通边界。",
+    coverImage: "trial-lesson.jpg",
+    content: {
+      intro: "试课不是正式承诺，更像是双方确认信息和沟通方式的一次小样本。",
+      sections: [
+        {
+          title: "确认试课目标",
+          paragraphs: ["试课是了解基础、讲一节新课，还是做错题诊断？目标不同，准备方式不同。"],
+          tips: ["试课时长", "试课内容", "是否需要提前发材料"]
+        },
+        {
+          title: "确认费用和结算",
+          paragraphs: ["试课是否收费、按什么方式结算、如果不继续是否仍按约定结算，都要提前说明。"]
+        },
+        {
+          title: "确认反馈方式",
+          paragraphs: ["试课结束后是否需要文字反馈、反馈给谁、反馈包含哪些内容，可以提前约定。"]
+        },
+        {
+          title: "确认后续沟通窗口",
+          paragraphs: ["如果双方觉得合适，再继续讨论频率、价格和长期安排，避免在试课前塞进太多不确定事项。"]
+        }
+      ],
+      conclusion: "把试课问题提前问清楚，不是麻烦，而是让双方都更轻松。"
+    }
+  },
+  {
+    id: "article-5",
+    title: "大学生家教如何写一段清楚的自我介绍？",
+    category: "自我介绍",
+    targetUser: "大学生家教",
+    readingTime: "4分钟",
+    solvedProblem: "自我介绍堆砌信息，但家长抓不住重点。",
+    summary: "避免堆砌奖项，把可辅导科目、经验、时间和沟通方式写得更具体。",
+    coverImage: "experience-self-intro.jpg",
+    content: {
+      intro: "自我介绍的目的不是把所有优点都写上去，而是让对方快速判断是否适合进一步沟通。",
+      sections: [
+        {
+          title: "先写清可辅导范围",
+          paragraphs: ["科目、年级、可接受的上课方式和城市范围，比泛泛而谈更有帮助。"]
+        },
+        {
+          title: "经验要写具体",
+          paragraphs: ["如果有辅导经验，可以写辅导过的年级、科目和主要内容，不需要承诺结果。"]
+        },
+        {
+          title: "说明可沟通时间",
+          paragraphs: ["大学生时间表常有变化，提前写清大致可上课时段，可以减少无效沟通。"]
+        },
+        {
+          title: "语气保持克制",
+          paragraphs: ["强调认真负责和沟通方式即可，不要写过度保证式表达。"]
+        }
+      ],
+      conclusion: "清楚、具体、克制的自我介绍，会比堆满标签更容易建立信任。"
+    }
+  },
+  {
+    id: "article-6",
+    title: "课后反馈应该怎么写，家长更容易看懂？",
+    category: "课后反馈",
+    targetUser: "大学生家教",
+    readingTime: "4分钟",
+    solvedProblem: "课后反馈太散，家长不知道孩子这节课解决了什么。",
+    summary: "用本节内容、学生状态、作业建议和下次计划四段式记录更清楚。",
+    coverImage: "experience-after-class-feedback.jpg",
+    content: {
+      intro: "课后反馈不需要很长，但要让家长看懂这节课发生了什么、下一步该关注什么。",
+      sections: [
+        {
+          title: "先写本节内容",
+          paragraphs: ["用一两句话说明本节课讲了哪些知识点、做了哪些练习。"]
+        },
+        {
+          title: "补充学生状态",
+          paragraphs: ["可以记录注意力、理解速度、容易卡住的位置，不要使用带评价色彩的语气。"]
+        },
+        {
+          title: "给出可执行建议",
+          paragraphs: ["比如复习某类题、整理错题、下次课前准备哪份资料。建议要小而具体。"]
+        },
+        {
+          title: "写清下次计划",
+          paragraphs: ["让家长知道下一次课大致会怎么推进，沟通会更稳定。"]
+        }
+      ],
+      conclusion: "好的课后反馈不是证明自己做了很多，而是让信息被清楚地看见。"
+    }
+  },
+  {
+    id: "article-7",
+    title: "孩子基础描述不清楚时，家长可以补充哪些信息？",
+    category: "家长方经验",
+    targetUser: "家长",
+    readingTime: "5分钟",
+    solvedProblem: "只说基础一般，无法帮助家教判断辅导方式。",
+    summary: "从近期成绩、作业状态、薄弱章节和学习习惯补充细节，让需求更完整。",
+    coverImage: "parent-student-notes.jpg",
+    content: {
+      intro: "“基础一般”是很常见的描述，但它提供的信息有限。补充几个具体点，沟通会清楚很多。",
+      sections: [
+        {
+          title: "给出近期参考",
+          paragraphs: ["近期考试、单元测或作业情况，可以帮助对方判断薄弱点。"]
+        },
+        {
+          title: "写出明显卡点",
+          paragraphs: ["比如计算粗心、阅读慢、概念不清、不会整理错题，这些比笼统评价更有用。"]
+        },
+        {
+          title: "说明学习习惯",
+          paragraphs: ["是否能独立完成作业、是否需要陪伴、是否会主动提问，都会影响辅导方式。"]
+        },
+        {
+          title: "区分短期目标和长期目标",
+          paragraphs: ["短期可能是补某一章，长期可能是建立学习习惯，两者需要不同安排。"]
+        }
+      ],
+      conclusion: "需求越具体，家教越容易判断自己能否提供合适的帮助。"
+    }
+  },
+  {
+    id: "article-8",
+    title: "线上家教和线下家教，沟通重点有什么不同？",
+    category: "家教方经验",
+    targetUser: "家教双方",
+    readingTime: "5分钟",
+    solvedProblem: "上课方式不同，但沟通仍按同一套问题推进。",
+    summary: "从设备、材料、通勤、课堂互动和课后反馈比较线上线下沟通差异。",
+    coverImage: "experience-online-offline.jpg",
+    content: {
+      intro: "线上和线下家教都需要清楚沟通，但重点不完全一样。提前确认方式，可以减少试课当天的混乱。",
+      sections: [
+        {
+          title: "线上先确认设备和材料",
+          paragraphs: ["网络、摄像头、手写板、教材照片和作业传递方式，都需要提前确认。"]
+        },
+        {
+          title: "线下先确认通勤和地点",
+          paragraphs: ["大致位置、交通时间、上课环境是否安静，会影响长期安排的稳定性。"]
+        },
+        {
+          title: "互动方式需要不同设计",
+          paragraphs: ["线上更需要明确共享材料和提问节奏，线下则可以更方便观察书写过程。"]
+        },
+        {
+          title: "反馈方式提前约定",
+          paragraphs: ["线上可以用文档或图片整理，线下也可以课后用简短文字同步重点。"]
+        }
+      ],
+      conclusion: "上课方式没有绝对优劣，关键是把适合这种方式的信息提前说清楚。"
+    }
+  }
+];
+
+export const categories = ["全部", "家教方经验", "家长方经验", "价格沟通", "试课沟通", "需求模板", "自我介绍", "课后反馈"];
+
+export const cities = ["全部", "南昌", "杭州", "上海", "武汉", "广州", "成都", "北京", "南京", "西安", "厦门", "天津", "长沙"];
+export const schools = ["全部", "南昌大学", "浙江大学", "复旦大学", "武汉大学", "中山大学", "四川大学", "北京师范大学", "南京大学", "西安交通大学", "厦门大学", "天津大学", "湖南大学"];
+export const subjects = ["全部", "数学", "英语", "语文", "物理", "化学"];
+export const grades = ["全部", "小学", "小学五年级", "初一", "初二", "初三", "初中", "高一", "高中"];
+export const roles = ["全部", "大学生家教", "家长", "学生", "了解行情"];
+export const postTypes = ["全部", "价格咨询", "试课沟通", "需求判断", "经验分享", "模板求助"];
+
+export const testimonials = [
+  { role: "大学生家教", quote: "参考价格区间后，和家长沟通时心里更有底。" },
+  { role: "家长", quote: "看了需求模板后，发现之前需求写得太模糊了。" },
+  { role: "家教求职者", quote: "看完社区讨论后，知道试课前该问什么。" }
+];

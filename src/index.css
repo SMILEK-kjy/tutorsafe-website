@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #4f4237;
+  background: #fbf7ef;
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(219, 226, 207, 0.55), transparent 28rem),
+    linear-gradient(180deg, #fbf7ef 0%, #f8efe1 54%, #fbf7ef 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-gap {
+    @apply py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-sm font-medium text-moss;
+  }
+
+  .title-display {
+    @apply font-display text-4xl leading-tight text-umber md:text-5xl;
+  }
+
+  .title-section {
+    @apply font-display text-3xl leading-tight text-umber md:text-4xl;
+  }
+
+  .soft-card {
+    @apply rounded-lg border border-coffee/10 bg-white/70 shadow-soft backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-umber px-6 py-3 text-sm font-medium text-paper transition hover:bg-coffee;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-coffee/25 bg-white/60 px-6 py-3 text-sm font-medium text-umber transition hover:border-coffee/50 hover:bg-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-coffee/20 bg-white/80 px-4 py-3 text-sm text-umber outline-none transition placeholder:text-coffee/50 focus:border-moss focus:ring-4 focus:ring-sage/60;
+  }
+
+  .label {
+    @apply text-sm font-medium text-umber;
+  }
+
+  .tag {
+    @apply rounded-full bg-sage/70 px-3 py-1 text-xs font-medium text-umber;
+  }
+}
