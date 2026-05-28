@@ -11,21 +11,21 @@ const slides = [
     subtitle: "先查看同城同校价格区间，再决定如何报价或沟通。",
     button: "查看价格参考",
     to: "/price-reference",
-    image: "home-preview-price.jpg"
+    image: "home-carousel-price.jpg"
   },
   {
     title: "拿不准的家教信息，先问问大家",
     subtitle: "在互助社区发布价格咨询、试课沟通和需求判断问题，参考更多用户经验。",
     button: "进入互助社区",
     to: "/community",
-    image: "home-preview-community.jpg"
+    image: "home-carousel-community.jpg"
   },
   {
     title: "开学季家教信息透明计划",
     subtitle: "开放首页活动位、城市行情专题与内容共创，让教育信息被更清楚地展示。",
     button: "查看合作方式",
     to: "/partnership",
-    image: "home-preview-experience.jpg",
+    image: "home-carousel-experience.jpg",
     badge: "活动位 / 合作位"
   }
 ];
