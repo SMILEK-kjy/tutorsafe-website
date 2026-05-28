@@ -47,7 +47,7 @@ export default function SoftImageFrame({
         alt={alt}
         purpose={purpose}
         size={size}
-        className="h-full w-full scale-[1.01] object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
+        className="h-full w-full object-contain transition duration-700 ease-out"
         imageClassName={imageClassName}
       />
       {overlay && <div className="pointer-events-none absolute inset-0 bg-[#f5e8d3]/15" />}

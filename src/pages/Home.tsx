@@ -48,7 +48,7 @@ function BusinessCarousel() {
           alt=""
           purpose={slide.title}
           size="1600 × 900"
-          className="absolute inset-0 h-full w-full scale-[1.01] object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
         />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(79,66,55,0.88),rgba(125,96,68,0.56),rgba(251,247,239,0.12))]" />
         <div className="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_80%_40%,rgba(251,247,239,0.28),transparent_48%)]" />
@@ -414,7 +414,7 @@ export default function Home() {
                 alt=""
                 purpose="底部 CTA 站内沟通场景"
                 size="900 × 560"
-                className="h-full w-full object-cover opacity-90"
+                className="h-full w-full object-contain opacity-90"
               />
             </div>
             <div className="flex flex-wrap gap-3">
