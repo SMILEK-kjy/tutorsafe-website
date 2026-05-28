@@ -37,16 +37,25 @@ export default function ExperienceLibrary() {
         fileName="experience-library-hero.jpg"
         imageAlt="经验整理、笔记本和学习资料"
         purpose="经验库整理场景"
+        tone="experience"
       >
-        <div className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
+        <div className="panel-experience p-5 text-sm leading-7 text-coffee">
           经验库统一承接免费经验与高级教学包。基础内容免费开放，高级教学包仅支持原型内模拟解锁和获取意向记录，不接入资金处理。
         </div>
       </PageHero>
 
-      <div className="mt-10 flex flex-wrap gap-2">
+      <div className="mt-10 rounded-[28px] bg-oat/35 p-5">
+        <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="eyebrow text-clay">Reading Shelf</p>
+            <h2 className="font-display text-2xl text-umber">按内容类型进入经验库</h2>
+          </div>
+          <p className="text-xs text-coffee/70">免费经验与高级教学包统一归档展示。</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
         {categories.map((item) => (
           <button
-            className={`rounded-full px-4 py-2 text-sm transition ${category === item ? "bg-umber text-paper" : "bg-white/70 text-coffee hover:bg-cream"}`}
+            className={`rounded-full px-4 py-2 text-sm transition ${category === item ? "bg-clay text-paper" : "bg-white/70 text-coffee hover:bg-oat"}`}
             key={item}
             onClick={() => updateCategory(item)}
             type="button"
@@ -54,6 +63,7 @@ export default function ExperienceLibrary() {
             {item}
           </button>
         ))}
+        </div>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
@@ -80,7 +90,7 @@ export default function ExperienceLibrary() {
         </div>
       </section>
 
-      <section className="mt-16 rounded-[28px] bg-cream/70 p-7">
+      <section className="mt-16 rounded-[28px] bg-oat/55 p-7">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow">Templates</p>
@@ -91,13 +101,13 @@ export default function ExperienceLibrary() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {templateItems.map((item) => (
-              <div className="rounded-lg bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-clay/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mt-10 rounded-[24px] border border-coffee/10 bg-white/70 p-7 text-sm leading-7 text-coffee shadow-soft">
+      <section className="mt-10 card-read p-7 text-sm leading-7 text-coffee">
         <h2 className="font-display text-2xl text-umber">内容边界说明</h2>
         <p className="mt-3">
           基础经验内容免费开放，高级教学包用于展示 TutorSafe 的内容产品能力。当前原型不接入资金处理接口，不生成履约记录，也不提供交易型闭环。

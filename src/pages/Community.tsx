@@ -14,6 +14,8 @@ const filterGroups = [
   ["科目", "subject", subjects]
 ] as const;
 
+const hotTopics = ["试课前应该确认什么", "价格是否合理", "需求怎么写清楚", "独立教师展示信息怎么看"];
+
 export default function Community() {
   const [filters, setFilters] = useState<Record<string, string>>({});
   const posts = useMemo(() => getAllPosts(), []);
@@ -30,18 +32,29 @@ export default function Community() {
         fileName="community-hero-discussion.jpg"
         imageAlt="学生讨论家教信息"
         purpose="社区讨论场景"
+        tone="community"
       >
-        <div className="rounded-lg bg-sage/50 p-6">
+        <div className="panel-community p-6">
           <p className="font-display text-2xl text-umber">信息标签</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {["信息较完整", "信息待补充", "价格待确认", "试课信息待补充", "需求描述待完善"].map((tag) => (
-              <span className="tag" key={tag}>{tag}</span>
+              <span className="tag-community" key={tag}>{tag}</span>
             ))}
           </div>
         </div>
       </PageHero>
 
-      <div className="mt-10 rounded-lg border border-coffee/10 bg-white/60 p-5 shadow-soft">
+      <section className="mt-10 grid gap-4 rounded-[28px] bg-sage/35 p-5 md:grid-cols-4">
+        {hotTopics.map((topic, index) => (
+          <div className="rounded-[20px] border border-olive/15 bg-white/70 p-5" key={topic}>
+            <span className="tag-community">热门问题 {index + 1}</span>
+            <p className="mt-4 font-display text-xl leading-snug text-umber">{topic}</p>
+            <p className="mt-3 text-xs text-coffee/70">适合在正式沟通前补充判断视角。</p>
+          </div>
+        ))}
+      </section>
+
+      <div className="mt-10 panel-community p-5">
         <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           {filterGroups.map(([label, key, options]) => (
             <label className="grid gap-2" key={key}>

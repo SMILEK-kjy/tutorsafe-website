@@ -45,54 +45,56 @@ export default function Partnership() {
         fileName="partnership-hero.jpg"
         imageAlt="品牌合作资料与讨论"
         purpose="品牌与商务合作场景"
+        tone="partner"
       >
-        <p className="rounded-lg bg-sage/55 p-5 text-sm leading-7 text-coffee">
+        <p className="panel-partner p-5 text-sm leading-7 text-coffee">
           合作范围仅限信息展示、内容产品、增值曝光和品牌合作，不涉及家教交易付款或履约担保。
         </p>
       </PageHero>
 
       <div className="mt-12 grid gap-7 lg:grid-cols-2">
-        <div className="soft-card p-7">
+        <div className="panel-partner p-7">
           <h2 className="font-display text-2xl text-umber">合作对象</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {partnerTypes.map((item) => (
-              <span className="tag" key={item}>{item}</span>
+              <span className="tag-partner" key={item}>{item}</span>
             ))}
           </div>
         </div>
-        <div className="soft-card p-7">
+        <div className="panel-partner p-7">
           <h2 className="font-display text-2xl text-umber">合作方式</h2>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {cooperationWays.map((item) => (
-              <div className="rounded-lg bg-cream/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-taupe/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>
       </div>
 
       <div className="mt-10 grid gap-7 lg:grid-cols-3">
-        {plans.map((plan) => (
-          <article className="soft-card p-7" key={plan.title}>
+        {plans.map((plan, index) => (
+          <article className="card-partner p-7" key={plan.title}>
+            <span className="tag-partner">方案 {index + 1}</span>
             <h2 className="font-display text-2xl text-umber">{plan.title}</h2>
             <p className="mt-4 text-sm leading-7 text-coffee">{plan.description}</p>
-            <a className="mt-6 inline-flex text-sm font-medium text-moss" href="#partnership-form">获取合作报价 →</a>
+            <a className="mt-6 inline-flex text-sm font-medium text-taupe" href="#partnership-form">提交合作意向 →</a>
           </article>
         ))}
       </div>
 
-      <div className="mt-12 grid gap-8 rounded-[28px] bg-cream/70 p-7 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mt-12 grid gap-8 rounded-[28px] bg-mist/80 p-7 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="font-display text-3xl text-umber">商务咨询</h2>
           <p className="mt-4 leading-8 text-coffee">
             可提交合作意向，原型会通过 localStorage 记录合作方向。当前不接入真实客服、真实报价系统或支付流程。
           </p>
-          <div className="mt-6 rounded-lg bg-white/70 p-5 text-sm leading-7 text-coffee">
+          <div className="mt-6 rounded-lg border border-taupe/10 bg-white/70 p-5 text-sm leading-7 text-coffee">
             联系商务咨询：400-800-1024<br />
             400-800-1024 为原型展示号码，仅用于商务合作与平台服务咨询示意，不提供真实客服服务。
           </div>
         </div>
 
-        <form className="soft-card p-7" id="partnership-form" onSubmit={handleSubmit}>
+        <form className="card-partner p-7" id="partnership-form" onSubmit={handleSubmit}>
           <h2 className="font-display text-2xl text-umber">提交合作意向</h2>
           <div className="mt-6 grid gap-4">
             <label className="grid gap-2">

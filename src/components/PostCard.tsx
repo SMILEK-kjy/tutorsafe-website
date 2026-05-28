@@ -3,19 +3,23 @@ import type { Post } from "../types";
 
 export default function PostCard({ post }: { post: Post }) {
   return (
-    <Link className="soft-card block p-6 transition hover:-translate-y-1 hover:bg-white" to={`/community/${post.id}`}>
+    <Link className="card-question block p-6 transition hover:-translate-y-1 hover:bg-white" to={`/community/${post.id}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs text-coffee/70">
-        <span className="tag">{post.infoTag}</span>
+        <span className="tag-community">{post.infoTag}</span>
         <span className="tag">{post.role}</span>
-        <span>{post.type}</span>
+        <span className="rounded-full bg-white/80 px-3 py-1 text-olive">{post.type}</span>
         <span>{post.createdAt}</span>
       </div>
       <h3 className="mt-4 text-xl font-medium leading-snug text-umber">{post.title}</h3>
       <div className="mt-5 grid gap-2 text-sm text-coffee sm:grid-cols-2">
         <span>{post.city}｜{post.school}</span>
         <span>{post.grade}｜{post.subject}</span>
-        <span>评论 {post.commentsCount}</span>
-        <span>收藏 {post.favoritesCount}</span>
+        <span className="text-olive">评论 {post.commentsCount}</span>
+        <span className="text-coffee/70">收藏 {post.favoritesCount}</span>
+      </div>
+      <div className="mt-5 flex items-center justify-between border-t border-olive/10 pt-4 text-xs text-coffee/70">
+        <span>问题帖 · 等待更多经验补充</span>
+        <span className="font-medium text-olive">查看讨论 →</span>
       </div>
     </Link>
   );

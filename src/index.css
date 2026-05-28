@@ -86,4 +86,76 @@ textarea {
   .tag {
     @apply rounded-full bg-sage/70 px-3 py-1 text-xs font-medium text-umber;
   }
+
+  .panel-price {
+    @apply rounded-[24px] border border-goldbrown/20 bg-butter/35 shadow-soft backdrop-blur;
+  }
+
+  .panel-community {
+    @apply rounded-[24px] border border-olive/20 bg-sage/45 shadow-soft backdrop-blur;
+  }
+
+  .panel-experience {
+    @apply rounded-[24px] border border-clay/20 bg-oat/45 shadow-soft backdrop-blur;
+  }
+
+  .panel-teacher {
+    @apply rounded-[24px] border border-mocha/20 bg-linen/60 shadow-soft backdrop-blur;
+  }
+
+  .panel-partner {
+    @apply rounded-[24px] border border-taupe/20 bg-mist/60 shadow-soft backdrop-blur;
+  }
+
+  .panel-message {
+    @apply rounded-[24px] border border-olive/15 bg-mist/70 shadow-soft backdrop-blur;
+  }
+
+  .card-question {
+    @apply rounded-[22px] border border-olive/20 border-l-4 border-l-olive bg-white/75 shadow-soft;
+  }
+
+  .card-data {
+    @apply rounded-lg border border-goldbrown/20 bg-white/80 shadow-soft;
+  }
+
+  .card-read {
+    @apply rounded-[24px] border border-clay/20 bg-white/75 shadow-soft;
+  }
+
+  .card-teacher {
+    @apply rounded-[24px] border border-mocha/20 bg-white/75 shadow-soft;
+  }
+
+  .card-partner {
+    @apply rounded-[24px] border border-taupe/20 bg-white/75 shadow-soft;
+  }
+
+  .card-message {
+    @apply rounded-[22px] border border-olive/15 bg-white/75 shadow-soft;
+  }
+
+  .tag-price {
+    @apply rounded-full bg-butter/80 px-3 py-1 text-xs font-medium text-umber;
+  }
+
+  .tag-community {
+    @apply rounded-full bg-sage/80 px-3 py-1 text-xs font-medium text-umber;
+  }
+
+  .tag-experience {
+    @apply rounded-full bg-oat/90 px-3 py-1 text-xs font-medium text-umber;
+  }
+
+  .tag-teacher {
+    @apply rounded-full bg-linen px-3 py-1 text-xs font-medium text-mocha;
+  }
+
+  .tag-partner {
+    @apply rounded-full bg-mist px-3 py-1 text-xs font-medium text-taupe;
+  }
+
+  .tag-message {
+    @apply rounded-full bg-mist px-3 py-1 text-xs font-medium text-olive;
+  }
 }
