@@ -403,10 +403,19 @@ export default function Home() {
 
       <section className="container-page pb-24">
         <div className="rounded-[28px] bg-umber px-7 py-12 text-paper shadow-soft md:px-12">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_160px_auto] lg:items-center">
             <div>
               <h2 className="font-display text-3xl leading-tight md:text-4xl">想了解一条家教信息是否值得继续沟通？</h2>
               <p className="mt-4 text-paper/80">先看看同城同校的价格参考，再去互助社区问问大家。</p>
+            </div>
+            <div className="hidden h-24 overflow-hidden rounded-[22px] border border-paper/20 shadow-[0_18px_48px_rgba(0,0,0,0.18)] lg:block">
+              <ImageSlot
+                fileName="home-preview-community.jpg"
+                alt=""
+                purpose="底部 CTA 站内沟通场景"
+                size="900 × 560"
+                className="h-full w-full object-cover opacity-90"
+              />
             </div>
             <div className="flex flex-wrap gap-3">
               <Link className="rounded-full bg-paper px-6 py-3 text-sm font-medium text-umber" to="/community">进入互助社区</Link>
