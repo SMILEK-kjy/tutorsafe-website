@@ -44,10 +44,10 @@ export default function ExperienceLibrary() {
         </div>
       </PageHero>
 
-      <div className="mt-10 rounded-[28px] bg-oat/35 p-5">
+      <div className="mt-10 rounded-[28px] bg-[#ead8be]/35 p-5">
         <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="eyebrow text-clay">Reading Shelf</p>
+            <p className="eyebrow text-[#c98c65]">Reading Shelf</p>
             <h2 className="font-display text-2xl text-umber">按内容类型进入经验库</h2>
           </div>
           <p className="text-xs text-coffee/70">免费经验与高级教学包统一归档展示。</p>
@@ -55,7 +55,7 @@ export default function ExperienceLibrary() {
         <div className="flex flex-wrap gap-2">
         {categories.map((item) => (
           <button
-            className={`rounded-full px-4 py-2 text-sm transition ${category === item ? "bg-clay text-paper" : "bg-white/70 text-coffee hover:bg-oat"}`}
+            className={`rounded-full px-4 py-2 text-sm transition ${category === item ? "bg-[#c98c65] text-paper" : "bg-white/70 text-coffee hover:bg-[#ead8be]"}`}
             key={item}
             onClick={() => updateCategory(item)}
             type="button"
@@ -90,7 +90,7 @@ export default function ExperienceLibrary() {
         </div>
       </section>
 
-      <section className="mt-16 rounded-[28px] bg-oat/55 p-7">
+      <section className="mt-16 rounded-[28px] bg-[#ead8be]/55 p-7">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow">Templates</p>
@@ -101,7 +101,7 @@ export default function ExperienceLibrary() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {templateItems.map((item) => (
-              <div className="rounded-lg border border-clay/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-[#c98c65]/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>

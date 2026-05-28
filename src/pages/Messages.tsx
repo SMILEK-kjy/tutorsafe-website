@@ -63,7 +63,7 @@ export default function Messages() {
             {threads.map((thread) => (
               <button
                 className={`block w-full border-b border-coffee/10 p-5 text-left transition hover:bg-cream/70 ${
-                  activeThread?.id === thread.id ? "bg-mist" : "bg-white/40"
+                  activeThread?.id === thread.id ? "bg-[#eef0e8]" : "bg-white/40"
                 }`}
                 key={thread.id}
                 onClick={() => handleSelect(thread.id)}
@@ -93,12 +93,12 @@ export default function Messages() {
               </div>
             </header>
 
-            <div className="grid gap-4 bg-mist/45 p-6">
+            <div className="grid gap-4 bg-[#eef0e8]/45 p-6">
               {activeThread.messages.map((message) => (
                 <div
                   className={`max-w-[82%] rounded-[18px] px-5 py-4 shadow-[0_10px_30px_rgba(79,66,55,0.08)] ${
                     message.sender === "me"
-                      ? "ml-auto bg-olive text-paper"
+                      ? "ml-auto bg-[#879169] text-paper"
                       : message.sender === "system"
                         ? "mx-auto max-w-full bg-sage/80 text-umber"
                         : "bg-white/85 text-coffee"
@@ -117,7 +117,7 @@ export default function Messages() {
               <div className="mb-4 flex flex-wrap gap-2">
                 {quickTemplates.map((item) => (
                   <button
-                    className="rounded-full border border-olive/15 bg-mist px-3 py-1.5 text-xs text-olive transition hover:bg-sage/70"
+                    className="rounded-full border border-[#879169]/15 bg-[#eef0e8] px-3 py-1.5 text-xs text-[#879169] transition hover:bg-sage/70"
                     key={item}
                     onClick={() => setMessageText(item)}
                     type="button"

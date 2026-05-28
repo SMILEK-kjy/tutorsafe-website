@@ -79,7 +79,7 @@ export default function PriceReference() {
           ))}
         </div>
       </div>
-      <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-butter/35 p-6 lg:grid-cols-[0.72fr_1fr]">
+      <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-[#f6e6b8]/35 p-6 lg:grid-cols-[0.72fr_1fr]">
         <SoftImageFrame
           fileName="price-notebook-calculator.jpg"
           alt="价格表、计算器和笔记"

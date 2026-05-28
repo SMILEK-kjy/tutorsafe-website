@@ -26,20 +26,20 @@ export default function Footer() {
         <div>
           <h2 className="font-display text-xl text-paper">平台导航</h2>
           <div className="mt-4 grid gap-3 text-sm text-paper/75">
-            <Link className="hover:text-butter" to="/">首页</Link>
+            <Link className="hover:text-[#f6e6b8]" to="/">首页</Link>
             <Link className="hover:text-sage" to="/community">互助社区</Link>
-            <Link className="hover:text-butter" to="/price-reference">价格参考</Link>
-            <Link className="hover:text-oat" to="/experience-library">经验库</Link>
+            <Link className="hover:text-[#f6e6b8]" to="/price-reference">价格参考</Link>
+            <Link className="hover:text-[#ead8be]" to="/experience-library">经验库</Link>
             <Link className="hover:text-sage" to="/messages">站内沟通</Link>
             <Link className="hover:text-linen" to="/independent-teachers">独立教师</Link>
-            <Link className="hover:text-mist" to="/about">关于我们</Link>
+            <Link className="hover:text-[#eef0e8]" to="/about">关于我们</Link>
           </div>
         </div>
         <div>
           <h2 className="font-display text-xl text-paper">更多支持</h2>
           <div className="mt-4 grid gap-3 text-sm text-paper/75">
             {supportLinks.map((item) => (
-              <Link className="hover:text-butter" to={item.to} key={item.label}>{item.label}</Link>
+              <Link className="hover:text-[#f6e6b8]" to={item.to} key={item.label}>{item.label}</Link>
             ))}
             <span>联系我们：400-800-1024</span>
           </div>

@@ -65,7 +65,7 @@ export default function IndependentTeachers() {
           <h2 className="font-display text-2xl text-umber">可以展示什么</h2>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {showcaseItems.map((item) => (
-              <div className="rounded-lg border border-mocha/10 bg-white/65 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-[#8b6548]/10 bg-white/65 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function IndependentTeachers() {
           <p className="mt-4 leading-8 text-coffee">平台商业化服务仅限信息展示、内容整理和专题曝光，不涉及课时费、押金或履约结算。</p>
           <div className="mt-6 grid gap-3">
             {serviceItems.map((item) => (
-              <div className="rounded-lg border border-mocha/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-[#8b6548]/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>

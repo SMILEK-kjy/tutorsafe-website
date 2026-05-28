@@ -88,55 +88,75 @@ textarea {
   }
 
   .panel-price {
-    @apply rounded-[24px] border border-goldbrown/20 bg-butter/35 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(181 138 82 / 0.2);
+    background-color: rgb(246 230 184 / 0.35);
   }
 
   .panel-community {
-    @apply rounded-[24px] border border-olive/20 bg-sage/45 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(135 145 105 / 0.2);
+    background-color: rgb(219 226 207 / 0.45);
   }
 
   .panel-experience {
-    @apply rounded-[24px] border border-clay/20 bg-oat/45 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(201 140 101 / 0.2);
+    background-color: rgb(234 216 190 / 0.45);
   }
 
   .panel-teacher {
-    @apply rounded-[24px] border border-mocha/20 bg-linen/60 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(139 101 72 / 0.2);
+    background-color: rgb(239 225 203 / 0.6);
   }
 
   .panel-partner {
-    @apply rounded-[24px] border border-taupe/20 bg-mist/60 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(140 123 103 / 0.2);
+    background-color: rgb(238 240 232 / 0.6);
   }
 
   .panel-message {
-    @apply rounded-[24px] border border-olive/15 bg-mist/70 shadow-soft backdrop-blur;
+    @apply rounded-[24px] border shadow-soft backdrop-blur;
+    border-color: rgb(135 145 105 / 0.15);
+    background-color: rgb(238 240 232 / 0.7);
   }
 
   .card-question {
-    @apply rounded-[22px] border border-olive/20 border-l-4 border-l-olive bg-white/75 shadow-soft;
+    @apply rounded-[22px] border border-l-4 bg-white/75 shadow-soft;
+    border-color: rgb(135 145 105 / 0.2);
+    border-left-color: #879169;
   }
 
   .card-data {
-    @apply rounded-lg border border-goldbrown/20 bg-white/80 shadow-soft;
+    @apply rounded-lg border bg-white/80 shadow-soft;
+    border-color: rgb(181 138 82 / 0.2);
   }
 
   .card-read {
-    @apply rounded-[24px] border border-clay/20 bg-white/75 shadow-soft;
+    @apply rounded-[24px] border bg-white/75 shadow-soft;
+    border-color: rgb(201 140 101 / 0.2);
   }
 
   .card-teacher {
-    @apply rounded-[24px] border border-mocha/20 bg-white/75 shadow-soft;
+    @apply rounded-[24px] border bg-white/75 shadow-soft;
+    border-color: rgb(139 101 72 / 0.2);
   }
 
   .card-partner {
-    @apply rounded-[24px] border border-taupe/20 bg-white/75 shadow-soft;
+    @apply rounded-[24px] border bg-white/75 shadow-soft;
+    border-color: rgb(140 123 103 / 0.2);
   }
 
   .card-message {
-    @apply rounded-[22px] border border-olive/15 bg-white/75 shadow-soft;
+    @apply rounded-[22px] border bg-white/75 shadow-soft;
+    border-color: rgb(135 145 105 / 0.15);
   }
 
   .tag-price {
-    @apply rounded-full bg-butter/80 px-3 py-1 text-xs font-medium text-umber;
+    @apply rounded-full px-3 py-1 text-xs font-medium text-umber;
+    background-color: rgb(246 230 184 / 0.8);
   }
 
   .tag-community {
@@ -144,18 +164,24 @@ textarea {
   }
 
   .tag-experience {
-    @apply rounded-full bg-oat/90 px-3 py-1 text-xs font-medium text-umber;
+    @apply rounded-full px-3 py-1 text-xs font-medium text-umber;
+    background-color: rgb(234 216 190 / 0.9);
   }
 
   .tag-teacher {
-    @apply rounded-full bg-linen px-3 py-1 text-xs font-medium text-mocha;
+    @apply rounded-full bg-linen px-3 py-1 text-xs font-medium;
+    color: #8b6548;
   }
 
   .tag-partner {
-    @apply rounded-full bg-mist px-3 py-1 text-xs font-medium text-taupe;
+    @apply rounded-full px-3 py-1 text-xs font-medium;
+    color: #8c7b67;
+    background-color: #eef0e8;
   }
 
   .tag-message {
-    @apply rounded-full bg-mist px-3 py-1 text-xs font-medium text-olive;
+    @apply rounded-full px-3 py-1 text-xs font-medium;
+    color: #879169;
+    background-color: #eef0e8;
   }
 }

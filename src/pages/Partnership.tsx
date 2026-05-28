@@ -65,7 +65,7 @@ export default function Partnership() {
           <h2 className="font-display text-2xl text-umber">合作方式</h2>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {cooperationWays.map((item) => (
-              <div className="rounded-lg border border-taupe/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
+              <div className="rounded-lg border border-[#8c7b67]/10 bg-white/70 p-4 text-sm text-coffee" key={item}>· {item}</div>
             ))}
           </div>
         </div>
@@ -77,18 +77,18 @@ export default function Partnership() {
             <span className="tag-partner">方案 {index + 1}</span>
             <h2 className="font-display text-2xl text-umber">{plan.title}</h2>
             <p className="mt-4 text-sm leading-7 text-coffee">{plan.description}</p>
-            <a className="mt-6 inline-flex text-sm font-medium text-taupe" href="#partnership-form">提交合作意向 →</a>
+            <a className="mt-6 inline-flex text-sm font-medium text-[#8c7b67]" href="#partnership-form">提交合作意向 →</a>
           </article>
         ))}
       </div>
 
-      <div className="mt-12 grid gap-8 rounded-[28px] bg-mist/80 p-7 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mt-12 grid gap-8 rounded-[28px] bg-[#eef0e8]/80 p-7 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="font-display text-3xl text-umber">商务咨询</h2>
           <p className="mt-4 leading-8 text-coffee">
             可提交合作意向，原型会通过 localStorage 记录合作方向。当前不接入真实客服、真实报价系统或支付流程。
           </p>
-          <div className="mt-6 rounded-lg border border-taupe/10 bg-white/70 p-5 text-sm leading-7 text-coffee">
+          <div className="mt-6 rounded-lg border border-[#8c7b67]/10 bg-white/70 p-5 text-sm leading-7 text-coffee">
             联系商务咨询：400-800-1024<br />
             400-800-1024 为原型展示号码，仅用于商务合作与平台服务咨询示意，不提供真实客服服务。
           </div>

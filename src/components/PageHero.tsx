@@ -15,12 +15,12 @@ interface PageHeroProps {
 
 const toneStyle = {
   default: { rail: "bg-moss/50", eyebrow: "text-moss", wash: "bg-sage/30" },
-  price: { rail: "bg-goldbrown/70", eyebrow: "text-goldbrown", wash: "bg-butter/45" },
-  community: { rail: "bg-olive/70", eyebrow: "text-olive", wash: "bg-sage/45" },
-  experience: { rail: "bg-clay/70", eyebrow: "text-clay", wash: "bg-oat/50" },
-  teacher: { rail: "bg-mocha/70", eyebrow: "text-mocha", wash: "bg-linen/60" },
-  partner: { rail: "bg-taupe/70", eyebrow: "text-taupe", wash: "bg-mist/70" },
-  message: { rail: "bg-olive/60", eyebrow: "text-olive", wash: "bg-mist/70" }
+  price: { rail: "bg-goldbrown/70", eyebrow: "text-goldbrown", wash: "bg-[#f6e6b8]/45" },
+  community: { rail: "bg-[#879169]/70", eyebrow: "text-[#879169]", wash: "bg-sage/45" },
+  experience: { rail: "bg-[#c98c65]/70", eyebrow: "text-[#c98c65]", wash: "bg-[#ead8be]/50" },
+  teacher: { rail: "bg-[#8b6548]/70", eyebrow: "text-[#8b6548]", wash: "bg-linen/60" },
+  partner: { rail: "bg-[#8c7b67]/70", eyebrow: "text-[#8c7b67]", wash: "bg-[#eef0e8]/70" },
+  message: { rail: "bg-[#879169]/60", eyebrow: "text-[#879169]", wash: "bg-[#eef0e8]/70" }
 };
 
 export default function PageHero({

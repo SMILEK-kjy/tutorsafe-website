@@ -36,7 +36,7 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
 
   return (
     <article className={`group relative overflow-hidden transition hover:-translate-y-0.5 hover:bg-white ${
-      isPaid ? "card-read border-goldbrown/25 bg-butter/35" : "card-read"
+      isPaid ? "card-read border-goldbrown/25 bg-[#f6e6b8]/35" : "card-read"
     }`}>
       <Link className="absolute inset-0 z-10" to={`/experience-library/${article.id}`} aria-label={`阅读${article.title}`} />
       {!compact && (
@@ -52,11 +52,11 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
       <div className="relative z-20 p-6 pointer-events-none">
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap gap-2 text-xs text-coffee/70">
-            <span className={`rounded-full px-3 py-1 text-xs font-medium ${isPaid ? "bg-butter/80 text-umber" : "bg-oat/90 text-umber"}`}>
+            <span className={`rounded-full px-3 py-1 text-xs font-medium ${isPaid ? "bg-[#f6e6b8]/80 text-umber" : "bg-[#ead8be]/90 text-umber"}`}>
               {contentType}
             </span>
             <span className="tag-experience">{article.category}</span>
-            <span className="rounded-full bg-white/70 px-3 py-1 text-clay">{isPaid && isUnlocked ? "已解锁" : article.readingTime}</span>
+            <span className="rounded-full bg-white/70 px-3 py-1 text-[#c98c65]">{isPaid && isUnlocked ? "已解锁" : article.readingTime}</span>
           </div>
           <button
             className={`pointer-events-auto rounded-full border px-3 py-1 text-xs transition ${
@@ -69,7 +69,7 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
           </button>
         </div>
         <h2 className="mt-5 font-display text-2xl leading-snug text-umber">{article.title}</h2>
-        <p className="mt-3 text-xs text-clay">适合：{article.targetUser}</p>
+        <p className="mt-3 text-xs text-[#c98c65]">适合：{article.targetUser}</p>
         {isPaid && article.contentDirection && <p className="mt-2 text-xs text-goldbrown">方向：{article.contentDirection}</p>}
         <p className="mt-3 text-sm leading-7 text-coffee">{article.summary}</p>
         {isPaid ? (

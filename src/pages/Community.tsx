@@ -46,7 +46,7 @@ export default function Community() {
 
       <section className="mt-10 grid gap-4 rounded-[28px] bg-sage/35 p-5 md:grid-cols-4">
         {hotTopics.map((topic, index) => (
-          <div className="rounded-[20px] border border-olive/15 bg-white/70 p-5" key={topic}>
+          <div className="rounded-[20px] border border-[#879169]/15 bg-white/70 p-5" key={topic}>
             <span className="tag-community">热门问题 {index + 1}</span>
             <p className="mt-4 font-display text-xl leading-snug text-umber">{topic}</p>
             <p className="mt-3 text-xs text-coffee/70">适合在正式沟通前补充判断视角。</p>
