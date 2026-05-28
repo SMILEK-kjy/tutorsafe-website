@@ -45,7 +45,7 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
           alt={article.title}
           purpose={article.title}
           size="1200 × 760"
-          variant="card"
+          variant="contentCard"
           className="rounded-b-none shadow-none"
         />
       )}

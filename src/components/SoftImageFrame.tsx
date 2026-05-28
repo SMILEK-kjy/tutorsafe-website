@@ -5,7 +5,9 @@ interface SoftImageFrameProps {
   alt: string;
   purpose?: string;
   size?: string;
-  variant?: "hero" | "card" | "banner" | "article" | "pageHero";
+  variant?: "hero" | "card" | "contentCard" | "banner" | "article" | "pageHero";
+  fit?: "cover" | "contain";
+  position?: string;
   fade?: "left" | "bottom" | "none";
   overlay?: boolean;
   className?: string;
@@ -15,8 +17,9 @@ interface SoftImageFrameProps {
 const variantClass = {
   hero: "aspect-[5/4] rounded-[32px]",
   card: "aspect-[4/3] rounded-[24px]",
+  contentCard: "aspect-[16/10] rounded-[24px]",
   banner: "min-h-[360px] rounded-[30px]",
-  article: "aspect-[16/8] rounded-[30px]",
+  article: "aspect-[16/10] rounded-[30px]",
   pageHero: "aspect-[16/11] rounded-[30px]"
 };
 
@@ -26,6 +29,8 @@ export default function SoftImageFrame({
   purpose,
   size,
   variant = "card",
+  fit = "cover",
+  position = "object-center",
   fade = "bottom",
   overlay = true,
   className = "",
@@ -47,7 +52,7 @@ export default function SoftImageFrame({
         alt={alt}
         purpose={purpose}
         size={size}
-        className="h-full w-full object-contain transition duration-700 ease-out"
+        className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} ${position} transition duration-700 ease-out`}
         imageClassName={imageClassName}
       />
       {overlay && <div className="pointer-events-none absolute inset-0 bg-[#f5e8d3]/15" />}
