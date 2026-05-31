@@ -1,19 +1,19 @@
-import type { Article, MessageThread, Post, PriceItem } from "../types";
+import type { Article, MessageThread, Post, PriceItem, TeacherProfile } from "../types";
 
 export const stats = [
-  { value: "12,860+", label: "家教信息样本被整理" },
-  { value: "560+", label: "价格参考样本被沉淀" },
-  { value: "2,180+", label: "家教沟通经验被收集" },
-  { value: "1,200+", label: "用户完成前期信息判断" }
+  { value: "多城市", label: "家教需求与价格样例" },
+  { value: "多身份", label: "家长、大学生家教、独立教师资料" },
+  { value: "多场景", label: "试课、报价、反馈与沟通内容" },
+  { value: "持续完善", label: "前期沟通记录与收藏链路" }
 ];
 
 export const mockPosts: Post[] = [
   {
     id: "post-nanchang-math",
-    title: "【南昌】初二数学家教，80元/小时是否合理？",
-    authorName: "南风同学",
-    role: "大学生",
-    type: "价格咨询",
+    title: "【南昌】初二数学家教需求：预算 80-110 元/小时，想先确认试课安排",
+    authorName: "南昌家长A",
+    role: "家长",
+    type: "家教需求",
     city: "南昌",
     school: "南昌大学",
     subject: "数学",
@@ -36,10 +36,10 @@ export const mockPosts: Post[] = [
   },
   {
     id: "post-hangzhou-trial",
-    title: "【杭州】第一次做家教，试课前应该确认什么？",
-    authorName: "栗子笔记",
-    role: "大学生",
-    type: "试课沟通",
+    title: "【杭州】初一英语家教需求：希望先沟通阅读和语法基础",
+    authorName: "杭州家长B",
+    role: "家长",
+    type: "家教需求",
     city: "杭州",
     school: "浙江大学",
     subject: "英语",
@@ -88,10 +88,10 @@ export const mockPosts: Post[] = [
   },
   {
     id: "post-guangzhou-demand",
-    title: "【广州】家长需求描述很模糊，应该怎么沟通？",
-    authorName: "橙子备忘",
-    role: "大学生",
-    type: "需求判断",
+    title: "【广州】初三物理家教需求：中考前查漏补缺",
+    authorName: "广州家长C",
+    role: "家长",
+    type: "家教需求",
     city: "广州",
     school: "中山大学",
     subject: "物理",
@@ -140,10 +140,10 @@ export const mockPosts: Post[] = [
   },
   {
     id: "post-chengdu-feedback",
-    title: "【成都】课后反馈应该怎么写才清楚？",
-    authorName: "白茶课表",
-    role: "大学生",
-    type: "经验分享",
+    title: "【成都】小学英语家教需求：希望有简短课后反馈",
+    authorName: "成都家长D",
+    role: "家长",
+    type: "家教需求",
     city: "成都",
     school: "四川大学",
     subject: "英语",
@@ -244,7 +244,7 @@ export const mockPosts: Post[] = [
   },
   {
     id: "post-independent-display",
-    title: "【独立教师】是否适合申请增值曝光？展示页需要补充哪些内容？",
+    title: "【独立教师】展示资料需要补充哪些内容？",
     authorName: "纸页老师",
     role: "独立教师",
     type: "展示咨询",
@@ -258,10 +258,10 @@ export const mockPosts: Post[] = [
     trialPaid: "不涉及",
     location: "展示页资料",
     frequency: "长期教学展示",
-    goal: "完善独立教师主页",
+    goal: "完善学生/教师展示资料",
     studentLevel: "以过往教学方向为主",
     specialRequirements: "不展示私人联系方式",
-    detail: "想申请平台增值曝光，但不确定独立教师主页需要补充教学方向、反馈样例还是经验文章。",
+    detail: "想完善公开展示资料，但不确定主页需要补充教学方向、反馈样例还是经验文章。",
     infoTag: "信息待补充",
     completeness: 80,
     commentsCount: 11,
@@ -271,18 +271,185 @@ export const mockPosts: Post[] = [
 ];
 
 export const priceItems: PriceItem[] = [
-  { id: "price-1", city: "南昌", school: "南昌大学", grade: "初中", subject: "数学", priceRange: "70-110元/小时", settlement: "课后结算", note: "适合同步巩固与基础提升" },
-  { id: "price-2", city: "杭州", school: "浙江大学", grade: "初中", subject: "英语", priceRange: "100-150元/小时", settlement: "按次结算", note: "试课信息通常需提前确认" },
-  { id: "price-3", city: "上海", school: "复旦大学", grade: "高中", subject: "数学", priceRange: "150-230元/小时", settlement: "月结或按次", note: "高年级与竞赛方向价格差异较大" },
-  { id: "price-4", city: "武汉", school: "武汉大学", grade: "初中", subject: "数学", priceRange: "80-130元/小时", settlement: "课后结算", note: "学校周边样本较集中" },
-  { id: "price-5", city: "广州", school: "中山大学", grade: "初中", subject: "物理", priceRange: "90-150元/小时", settlement: "按次结算", note: "中考前短期辅导需明确频率" },
-  { id: "price-6", city: "成都", school: "四川大学", grade: "小学", subject: "英语", priceRange: "70-120元/小时", settlement: "周结", note: "阅读习惯与口语陪练价格接近" },
-  { id: "price-7", city: "北京", school: "北京师范大学", grade: "高中", subject: "英语", priceRange: "160-260元/小时", settlement: "月结", note: "需提前确认教材版本与目标" },
-  { id: "price-8", city: "南京", school: "南京大学", grade: "初中", subject: "语文", priceRange: "90-150元/小时", settlement: "课后结算", note: "作文与阅读方向需要说明" },
-  { id: "price-9", city: "西安", school: "西安交通大学", grade: "高中", subject: "物理", priceRange: "120-190元/小时", settlement: "按次结算", note: "高一高二差异明显" },
-  { id: "price-10", city: "厦门", school: "厦门大学", grade: "初中", subject: "化学", priceRange: "90-140元/小时", settlement: "课后结算", note: "建议先确认章节进度" },
-  { id: "price-11", city: "天津", school: "天津大学", grade: "小学", subject: "数学", priceRange: "70-110元/小时", settlement: "周结", note: "启蒙与作业辅导需区分" },
-  { id: "price-12", city: "长沙", school: "湖南大学", grade: "高中", subject: "数学", priceRange: "120-190元/小时", settlement: "按次结算", note: "试课时长建议提前说明" }
+  {
+    id: "price-1",
+    city: "南昌",
+    school: "南昌大学",
+    area: "红谷滩 / 高新区",
+    grade: "初中",
+    subject: "数学",
+    classMode: "线下 / 均可",
+    priceRange: "70-110元/小时",
+    settlement: "多为按次或阶段沟通确认",
+    factors: ["是否通勤", "学生基础", "试课时长"],
+    advice: "先说明年级、教材版本和薄弱章节，再讨论是否试课。",
+    note: "适合同步巩固与基础提升"
+  },
+  {
+    id: "price-2",
+    city: "杭州",
+    school: "浙江大学",
+    area: "西湖区 / 紫金港周边",
+    grade: "初中",
+    subject: "英语",
+    classMode: "线上 / 线下",
+    priceRange: "100-150元/小时",
+    settlement: "常见为按次确认",
+    factors: ["口语陪练", "阅读材料", "是否需要课后反馈"],
+    advice: "试课前先确认教材版本、词汇基础和反馈方式。",
+    note: "试课信息通常需提前确认"
+  },
+  {
+    id: "price-3",
+    city: "上海",
+    school: "复旦大学",
+    area: "杨浦 / 五角场",
+    grade: "高中",
+    subject: "数学",
+    classMode: "线上 / 到家",
+    priceRange: "150-230元/小时",
+    settlement: "按次或阶段沟通确认",
+    factors: ["高一高二差异", "解析几何难度", "是否长期规划"],
+    advice: "用区间表达预算，先判断章节目标是否清楚。",
+    note: "高年级与竞赛方向价格差异较大"
+  },
+  {
+    id: "price-4",
+    city: "武汉",
+    school: "武汉大学",
+    area: "街道口 / 珞珈山周边",
+    grade: "初中",
+    subject: "数学",
+    classMode: "线下",
+    priceRange: "80-130元/小时",
+    settlement: "多为按次确认",
+    factors: ["通勤时间", "上课频次", "错题整理要求"],
+    advice: "把每周频次和可沟通时间写清楚，更容易判断是否适合。",
+    note: "学校周边样本较集中"
+  },
+  {
+    id: "price-5",
+    city: "广州",
+    school: "中山大学",
+    area: "海珠 / 大学城",
+    grade: "初中",
+    subject: "物理",
+    classMode: "线下 / 均可",
+    priceRange: "90-150元/小时",
+    settlement: "按次或短阶段确认",
+    factors: ["中考阶段", "实验题薄弱点", "是否集中补缺"],
+    advice: "短期辅导要先说清时间窗口和想解决的章节。",
+    note: "中考前短期辅导需明确频率"
+  },
+  {
+    id: "price-6",
+    city: "成都",
+    school: "四川大学",
+    area: "望江 / 华西周边",
+    grade: "小学",
+    subject: "英语",
+    classMode: "线上 / 线下",
+    priceRange: "70-120元/小时",
+    settlement: "多为按次或每周确认",
+    factors: ["阅读材料", "口语互动", "课后反馈"],
+    advice: "启蒙类需求建议先明确材料、节奏和孩子接受度。",
+    note: "阅读习惯与口语陪练价格接近"
+  },
+  {
+    id: "price-7",
+    city: "北京",
+    school: "北京师范大学",
+    area: "海淀 / 西城",
+    grade: "高中",
+    subject: "英语",
+    classMode: "线上 / 线下",
+    priceRange: "160-260元/小时",
+    settlement: "阶段或按次沟通确认",
+    factors: ["作文反馈", "阅读难度", "考试目标"],
+    advice: "提前确认教材版本、近期测试情况和反馈频率。",
+    note: "需提前确认教材版本与目标"
+  },
+  {
+    id: "price-8",
+    city: "南京",
+    school: "南京大学",
+    area: "鼓楼 / 仙林",
+    grade: "初中",
+    subject: "语文",
+    classMode: "均可",
+    priceRange: "90-150元/小时",
+    settlement: "多为按次确认",
+    factors: ["作文批改", "阅读诊断", "资料准备"],
+    advice: "语文需求要说明作文、阅读或基础积累的优先级。",
+    note: "作文与阅读方向需要说明"
+  }
+];
+
+export const teacherProfiles: TeacherProfile[] = [
+  {
+    id: "teacher-nanchang-math",
+    displayName: "南风数学笔记",
+    identityType: "大学生家教",
+    city: "南昌",
+    background: "南昌大学理工科在读，主要整理初中数学同步巩固资料。",
+    grades: ["初一", "初二", "初三"],
+    subjects: ["数学"],
+    experience: "有初中同步辅导和错题整理经验，沟通前会先了解教材版本、薄弱章节和每周可安排时间。",
+    communicationTime: "周三晚、周六下午可沟通",
+    priceRange: "80-110元/小时参考区间",
+    trialNote: "接受试课沟通，建议先确认试课时长和内容范围。",
+    intro: "希望把学生当前问题拆清楚，再判断是否适合继续沟通。",
+    caseSummary: "曾帮助初二学生整理一次函数、几何证明和计算错因记录。",
+    status: "可沟通"
+  },
+  {
+    id: "teacher-hangzhou-english",
+    displayName: "栗子英语阅读",
+    identityType: "大学生家教",
+    city: "杭州",
+    background: "浙江大学学生，长期关注初中英语阅读和语法基础。",
+    grades: ["初一", "初二"],
+    subjects: ["英语"],
+    experience: "可围绕教材、阅读材料和课后反馈进行沟通，不承诺教学结果。",
+    communicationTime: "工作日晚间、周日上午",
+    priceRange: "100-150元/小时参考区间",
+    trialNote: "接受线上试课沟通，需提前确认设备和材料。",
+    intro: "喜欢用清单把单词、语法和阅读问题分开记录。",
+    caseSummary: "整理过初一英语阅读打卡、语法错题和课后简短反馈模板。",
+    status: "可沟通"
+  },
+  {
+    id: "teacher-shanghai-writing",
+    displayName: "松间语文写作",
+    identityType: "独立教师",
+    city: "上海",
+    background: "长期做高中语文写作与阅读方向内容整理。",
+    grades: ["高一", "高中"],
+    subjects: ["语文"],
+    experience: "擅长把作文反馈拆成审题、结构、论据和修改动作，不展示私人联系方式。",
+    communicationTime: "周末下午可沟通",
+    priceRange: "180-260元/小时参考区间",
+    trialNote: "试课前建议先提供近期作文或阅读题样例。",
+    intro: "展示资料用于帮助家长了解教学方向，具体合作需双方自行沟通判断。",
+    caseSummary: "可展示匿名化作文反馈样例、阅读诊断流程和课后复盘结构。",
+    status: "可沟通"
+  },
+  {
+    id: "teacher-chengdu-primary-english",
+    displayName: "白茶小学英语",
+    identityType: "独立教师",
+    city: "成都",
+    background: "关注小学英语启蒙、阅读习惯和课后反馈记录。",
+    grades: ["小学", "小学五年级"],
+    subjects: ["英语"],
+    experience: "可展示阅读材料选择、课堂互动记录和家长沟通清单。",
+    communicationTime: "暂不接新需求，仅展示资料",
+    priceRange: "90-130元/小时参考区间",
+    trialNote: "暂不接新试课沟通。",
+    intro: "当前资料用于公开展示和经验参考。",
+    caseSummary: "沉淀过绘本阅读记录、词汇复习表和课后反馈样例。",
+    status: "暂不接新需求"
+  }
 ];
 
 export const articles: Article[] = [
@@ -546,15 +713,15 @@ export const articles: Article[] = [
   },
   {
     id: "article-independent-profile",
-    title: "独立教师主页应该写清楚哪些信息？",
+    title: "学生/教师展示资料应该写清楚哪些信息？",
     category: "独立教师",
     targetUser: "独立教师",
     readingTime: "4分钟",
-    solvedProblem: "想展示教学经验，但不知道主页里哪些信息最值得呈现。",
-    summary: "从教学方向、适合年级、经验内容、反馈样例和展示边界整理独立教师主页结构。",
+    solvedProblem: "想展示教学经验，但不知道展示资料里哪些信息最值得呈现。",
+    summary: "从教学方向、适合年级、经验内容、反馈样例和展示边界整理学生/教师展示资料结构。",
     coverImage: "independent-teacher-hero.jpg",
     content: {
-      intro: "独立教师主页不是接单广告，更像是一张清楚的教学信息卡。它应该帮助用户理解教学方向和经验沉淀，而不是制造交易承诺。",
+      intro: "学生/教师展示资料不是接单广告，更像是一张清楚的教学信息卡。它应该帮助用户理解教学方向和经验沉淀，而不是制造交易承诺。",
       sections: [
         {
           title: "先写教学方向",
@@ -570,7 +737,7 @@ export const articles: Article[] = [
           paragraphs: ["如果用户想进一步了解，应通过站内沟通确认信息，不把主页写成预约或下单入口。"]
         }
       ],
-      conclusion: "好的独立教师主页，重点是把教学信息讲清楚，而不是把交易流程前置。"
+      conclusion: "好的学生/教师展示资料，重点是把教学信息讲清楚，而不是把交易流程前置。"
     }
   },
   {
@@ -607,8 +774,8 @@ export const advancedTeachingPacks: Article[] = [
   {
     id: "pack-high-school-chinese",
     title: "高中语文教学经验包",
-    contentType: "高级教学包",
-    category: "高级教学包",
+    contentType: "内容整理包",
+    category: "内容整理包",
     targetUser: "独立教师 / 长期家教",
     readingTime: "样例 6 分钟",
     solvedProblem: "高中语文辅导容易停留在泛泛建议，缺少可复用的课前诊断和作文反馈结构。",
@@ -619,7 +786,7 @@ export const advancedTeachingPacks: Article[] = [
     useCase: "适合希望系统化整理高中语文家教内容的长期教学者。",
     catalog: ["课前诊断问题清单", "作文批改反馈结构", "阅读题型讲解路径", "课后复盘记录样例"],
     content: {
-      intro: "这是高级教学包的免费样例部分，用于展示内容产品结构。完整内容在当前原型中仅支持模拟解锁和获取意向记录。",
+      intro: "这是内容整理包的样例部分，用于展示内容结构。完整内容在当前原型中仅支持查看样例和获取意向记录。",
       sections: [
         {
           title: "免费样例：先建立作文反馈框架",
@@ -631,14 +798,14 @@ export const advancedTeachingPacks: Article[] = [
           paragraphs: ["完整内容会继续展开阅读诊断、素材卡片、课堂推进节奏和课后反馈模板。"]
         }
       ],
-      conclusion: "高级教学包只展示内容产品能力，不构成交易闭环、效果承诺或真实履约。"
+      conclusion: "内容整理包只用于内容展示和沟通参考，不构成交易闭环、效果承诺或后续履约。"
     }
   },
   {
     id: "pack-junior-math-trial",
     title: "初中数学试课设计包",
-    contentType: "高级教学包",
-    category: "高级教学包",
+    contentType: "内容整理包",
+    category: "内容整理包",
     targetUser: "大学生 / 独立教师",
     readingTime: "样例 5 分钟",
     solvedProblem: "试课目标不清楚，容易把一次试课做成临时讲题。",
@@ -660,14 +827,14 @@ export const advancedTeachingPacks: Article[] = [
           paragraphs: ["完整内容会包含不同基础学生的试课安排、常见错因判断和家长反馈话术。"]
         }
       ],
-      conclusion: "模拟解锁仅用于原型展示，不生成履约记录，也不处理资金。"
+      conclusion: "查看样例仅用于原型展示，不生成履约记录，也不处理资金。"
     }
   },
   {
     id: "pack-primary-english",
     title: "小学英语启蒙沟通包",
-    contentType: "高级教学包",
-    category: "高级教学包",
+    contentType: "内容整理包",
+    category: "内容整理包",
     targetUser: "家长 / 长期家教",
     readingTime: "样例 4 分钟",
     solvedProblem: "启蒙类需求容易描述成“提高英语”，缺少可沟通的目标和材料。",
@@ -695,8 +862,8 @@ export const advancedTeachingPacks: Article[] = [
   {
     id: "pack-writing-feedback",
     title: "作文批改反馈包",
-    contentType: "高级教学包",
-    category: "高级教学包",
+    contentType: "内容整理包",
+    category: "内容整理包",
     targetUser: "语文家教 / 内容创作者",
     readingTime: "样例 5 分钟",
     solvedProblem: "作文批改反馈太散，学生和家长不知道下一次具体改什么。",
@@ -718,25 +885,25 @@ export const advancedTeachingPacks: Article[] = [
           paragraphs: ["完整内容会继续展示批改符号、反馈表和不同年级作文样例结构。"]
         }
       ],
-      conclusion: "当前仅为内容产品样例，可模拟解锁，不涉及资金处理。"
+      conclusion: "当前仅为内容样例，可查看样例，不涉及在线支付。"
     }
   },
   {
     id: "pack-independent-profile-guide",
-    title: "独立教师主页搭建指南",
-    contentType: "高级教学包",
-    category: "高级教学包",
+    title: "学生/教师展示资料搭建指南",
+    contentType: "内容整理包",
+    category: "内容整理包",
     targetUser: "独立教师 / 长期家教",
     readingTime: "样例 5 分钟",
     solvedProblem: "长期教学者有经验积累，但缺少清楚的主页结构和展示边界。",
-    summary: "整理独立教师主页的信息架构、经验内容展示、增值曝光申请材料和站内沟通提示。",
+    summary: "整理学生/教师展示资料的信息架构、经验内容展示和站内沟通提示。",
     coverImage: "independent-teacher-hero.jpg",
     isPaid: true,
-    contentDirection: "教师主页｜内容沉淀｜增值曝光",
-    useCase: "适合准备建立展示页、沉淀经验内容或申请增值曝光的独立教师。",
-    catalog: ["主页信息结构", "教学经验展示样例", "增值曝光申请清单", "站内沟通边界提示"],
+    contentDirection: "展示资料｜内容沉淀｜沟通边界",
+    useCase: "适合准备建立展示页或沉淀经验内容的大学生家教和独立教师。",
+    catalog: ["主页信息结构", "教学经验展示样例", "资料完善清单", "站内沟通边界提示"],
     content: {
-      intro: "这份高级教学包用于展示独立教师如何把教学经验整理成清楚的主页内容。当前仅做原型样例和模拟解锁。",
+      intro: "这份内容整理包用于展示学生/教师如何把教学经验整理成清楚的主页内容。当前仅做原型样例和意向记录。",
       sections: [
         {
           title: "免费样例：主页先回答四个问题",
@@ -747,36 +914,39 @@ export const advancedTeachingPacks: Article[] = [
           paragraphs: ["完整内容会继续展示主页模块排序、经验文章选题、展示申请材料和站内咨询边界文案。"]
         }
       ],
-      conclusion: "独立教师主页用于信息展示与前期了解，不包含交易型入口或履约承诺。"
+      conclusion: "学生/教师展示资料用于信息展示与前期了解，不包含交易型入口或履约承诺。"
     }
   }
 ];
 
-export const libraryContents: Article[] = [...articles.map((article) => ({ ...article, contentType: "免费经验" as const })), ...advancedTeachingPacks];
+export const libraryContents: Article[] = [
+  ...articles.map((article) => ({ ...article, contentType: "免费经验" as const })),
+  ...advancedTeachingPacks.map((article) => ({ ...article, contentType: "内容整理包" as const }))
+];
 
-export const categories = ["全部", "免费经验", "高级教学包", "家教方经验", "家长方经验", "价格沟通", "试课沟通", "需求模板", "自我介绍", "课后反馈", "独立教师"];
+export const categories = ["全部", "免费经验", "内容整理包", "家长需求描述", "大学生家教报价", "试课前沟通", "课后反馈", "长期辅导沟通", "信息确认与沟通边界", "价格沟通", "自我介绍", "独立教师"];
 
 export const cities = ["全部", "南昌", "杭州", "上海", "武汉", "广州", "成都", "北京", "南京", "西安", "厦门", "天津", "长沙"];
 export const schools = ["全部", "南昌大学", "浙江大学", "复旦大学", "武汉大学", "中山大学", "四川大学", "北京师范大学", "南京大学", "西安交通大学", "厦门大学", "天津大学", "湖南大学"];
 export const subjects = ["全部", "数学", "英语", "语文", "物理", "化学"];
 export const grades = ["全部", "小学", "小学五年级", "初一", "初二", "初三", "初中", "高一", "高中"];
-export const roles = ["全部", "大学生", "独立教师", "家长", "学生", "了解行情"];
-export const postTypes = ["全部", "价格咨询", "试课沟通", "需求判断", "经验分享", "模板求助", "教学经验", "展示咨询", "内容沉淀", "课后反馈"];
+export const roles = ["全部", "家长", "大学生家教", "独立教师", "其他", "了解行情", "大学生", "学生"];
+export const postTypes = ["全部", "家教需求", "价格求助", "试课沟通", "家长需求", "大学生家教经验", "课后反馈", "信息确认", "经验咨询"];
 
 export const testimonials = [
-  { role: "大学生", quote: "参考价格区间后，和家长沟通时心里更有底。" },
-  { role: "独立教师", quote: "把教学经验整理成主页结构后，展示重点清楚了很多。" },
-  { role: "家长", quote: "看了需求模板后，发现之前需求写得太模糊了。" }
+  { role: "大学生家教", quote: "先看需求和价格区间，再发起沟通，心里更有底。" },
+  { role: "独立教师", quote: "把教学方向和沟通边界写清楚后，资料更容易被理解。" },
+  { role: "家长", quote: "按模板整理需求后，和学生/教师沟通时少了很多来回补充。" }
 ];
 
 export const mockMessageThreads: MessageThread[] = [
   {
     id: "thread-demo-post",
     participantName: "南风同学",
-    participantRole: "大学生",
-    sourceType: "社区帖子",
-    sourceTitle: "【南昌】初二数学家教，80元/小时是否合理？",
-    status: "信息确认中",
+    participantRole: "大学生家教",
+    sourceType: "家教需求",
+    sourceTitle: "【南昌】初二数学家教需求：预算 80-110 元/小时，想先确认试课安排",
+    status: "待进一步沟通",
     createdAt: "2026-05-18",
     updatedAt: "2026-05-19",
     messages: [
@@ -785,7 +955,7 @@ export const mockMessageThreads: MessageThread[] = [
         threadId: "thread-demo-post",
         sender: "system",
         authorName: "TutorSafe",
-        content: "此会话仅用于正式交易前的信息确认。TutorSafe 不参与课时费、押金、订单或履约。",
+        content: "当前沟通仅用于正式合作前的信息确认和初步意向判断，不代表平台撮合成功，也不构成交易或履约承诺。",
         createdAt: "2026-05-18 10:20"
       },
       {
@@ -808,11 +978,11 @@ export const mockMessageThreads: MessageThread[] = [
   },
   {
     id: "thread-demo-teacher",
-    participantName: "高中语文写作方向",
-    participantRole: "独立教师展示",
-    sourceType: "独立教师展示",
-    sourceTitle: "独立教师展示样例",
-    status: "沟通意向",
+    participantName: "松间语文写作",
+    participantRole: "独立教师",
+    sourceType: "学生/教师资料",
+    sourceTitle: "高中语文写作方向｜学生/教师资料样例",
+    status: "感兴趣",
     createdAt: "2026-05-20",
     updatedAt: "2026-05-20",
     messages: [

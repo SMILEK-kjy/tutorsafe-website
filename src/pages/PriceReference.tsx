@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import SoftImageFrame from "../components/SoftImageFrame";
 import { cities, grades, priceItems, schools, subjects } from "../data/mockData";
 
 const filters = [
   ["城市", "city", cities],
-  ["学校", "school", schools],
-  ["年级", "grade", grades],
+  ["区域 / 学校周边", "school", schools],
+  ["学段", "grade", grades],
   ["科目", "subject", subjects]
 ] as const;
 
@@ -16,27 +17,30 @@ export default function PriceReference() {
     () => priceItems.filter((item) => filters.every(([, key]) => !selected[key] || selected[key] === "全部" || item[key] === selected[key])),
     [selected]
   );
-  const summaryCards = rows.slice(0, 3);
 
   return (
     <section className="container-page section-gap">
       <PageHero
         eyebrow="Price Reference"
-        title="全国高校周边家教价格参考"
-        description="按城市、学校、年级和科目查看价格区间。"
+        title="家教价格参考"
+        description="按城市、区域、学段、科目和授课方式查看参考区间，用于正式沟通前判断预算、试课和时间安排是否需要进一步确认。"
         fileName="price-hero-campus.jpg"
         imageAlt="校园和图书馆"
         purpose="高校周边价格参考"
         tone="price"
-      />
+      >
+        <p className="panel-price p-5 text-sm leading-7 text-coffee">
+          价格仅供正式沟通前参考，不构成平台定价，也不代表交易建议。实际合作情况需双方自行沟通确认。
+        </p>
+      </PageHero>
 
       <div className="mt-10 panel-price p-5">
         <div className="mb-5 flex flex-col justify-between gap-2 md:flex-row md:items-end">
           <div>
             <p className="eyebrow text-goldbrown">Reference Filters</p>
-            <h2 className="font-display text-2xl text-umber">按城市、学校和科目筛选</h2>
+            <h2 className="font-display text-2xl text-umber">按城市、区域、学段和科目筛选</h2>
           </div>
-          <p className="text-xs text-coffee/70">仅作为沟通前参考，不生成订单或报价承诺。</p>
+          <p className="text-xs text-coffee/70">筛选结果用于沟通前建立价格区间感。</p>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
           {filters.map(([label, key, options]) => (
@@ -50,35 +54,45 @@ export default function PriceReference() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        {summaryCards.map((item) => (
-          <div className="card-data p-5" key={`summary-${item.id}`}>
-            <span className="tag-price">{item.city}｜{item.school}</span>
-            <p className="mt-4 text-sm text-coffee">{item.grade} · {item.subject}</p>
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {rows.map((item) => (
+          <article className="card-data p-6" key={item.id}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="tag-price">{item.city}｜{item.area ?? item.school}</span>
+              <span className="tag">{item.classMode ?? "授课方式待沟通"}</span>
+            </div>
+            <h2 className="mt-5 font-display text-3xl text-umber">{item.grade}{item.subject}</h2>
             <p className="mt-2 font-display text-2xl text-goldbrown">{item.priceRange}</p>
-            <p className="mt-3 text-xs leading-6 text-coffee/70">{item.note}</p>
-          </div>
+            <div className="mt-5 grid gap-3 text-sm text-coffee sm:grid-cols-2">
+              <div className="rounded-lg bg-white/70 p-4">
+                <p className="text-xs text-coffee/60">常见确认方式</p>
+                <p className="mt-1 font-medium text-umber">{item.settlement}</p>
+              </div>
+              <div className="rounded-lg bg-white/70 p-4">
+                <p className="text-xs text-coffee/60">样例来源</p>
+                <p className="mt-1 font-medium text-umber">{item.school}周边</p>
+              </div>
+            </div>
+            <div className="mt-5 rounded-lg bg-cream/70 p-5">
+              <p className="font-medium text-umber">影响价格的因素</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {(item.factors ?? [item.note]).map((factor) => (
+                  <span className="rounded-full bg-white/75 px-3 py-1 text-xs text-coffee" key={factor}>{factor}</span>
+                ))}
+              </div>
+              <p className="mt-4 text-sm leading-7 text-coffee">{item.advice ?? item.note}</p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link className="btn-secondary px-4 py-2" to="/community?tab=needs">查看相关家教需求</Link>
+              <Link className="btn-secondary px-4 py-2" to="/independent-teachers">查看相关学生/教师</Link>
+              <Link className="btn-primary px-4 py-2" to="/create-post">发布价格咨询</Link>
+              <Link className="btn-secondary px-4 py-2" to="/community?tab=community">进入社区讨论</Link>
+              <button className="btn-secondary px-4 py-2" type="button">收藏此参考</button>
+            </div>
+          </article>
         ))}
       </div>
 
-      <div className="mt-10 overflow-hidden rounded-lg border border-goldbrown/20 bg-white/75 shadow-soft">
-        <div className="hidden grid-cols-[0.75fr_1fr_0.65fr_0.65fr_0.9fr_0.8fr_1.2fr] gap-4 bg-goldbrown px-5 py-4 text-sm text-paper lg:grid">
-          {["城市", "学校", "年级", "科目", "价格区间", "结算方式", "备注"].map((head) => <span key={head}>{head}</span>)}
-        </div>
-        <div className="divide-y divide-coffee/10">
-          {rows.map((item) => (
-            <div className="grid gap-2 px-5 py-5 text-sm text-coffee lg:grid-cols-[0.75fr_1fr_0.65fr_0.65fr_0.9fr_0.8fr_1.2fr] lg:gap-4" key={item.id}>
-              <span className="font-medium text-umber">{item.city}</span>
-              <span>{item.school}</span>
-              <span>{item.grade}</span>
-              <span>{item.subject}</span>
-              <span className="font-medium text-goldbrown">{item.priceRange}</span>
-              <span>{item.settlement}</span>
-              <span>{item.note}</span>
-            </div>
-          ))}
-        </div>
-      </div>
       <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-[#f6e6b8]/35 p-6 lg:grid-cols-[0.72fr_1fr]">
         <SoftImageFrame
           fileName="price-notebook-calculator.jpg"
@@ -90,13 +104,12 @@ export default function PriceReference() {
           className="shadow-none"
         />
         <div>
-          <h2 className="font-display text-3xl text-umber">如何理解价格区间</h2>
+          <h2 className="font-display text-3xl text-umber">如何使用价格参考</h2>
           <p className="mt-4 leading-8 text-coffee">
-            价格参考仅用于帮助用户建立初步判断。不同城市、科目、年级、上课方式和沟通要求都会影响最终沟通结果。
+            先找到相近城市、区域、学段和科目，再结合上课方式、频次、试课安排与孩子基础判断是否需要继续沟通。价格参考只帮助双方把预算区间说清楚。
           </p>
         </div>
       </div>
-      <p className="mt-5 text-sm text-coffee/70">价格仅为模拟参考，用于原型展示。</p>
     </section>
   );
 }

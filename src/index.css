@@ -16,6 +16,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
 }
 
 body {
@@ -40,6 +41,10 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+[id] {
+  scroll-margin-top: 92px;
 }
 
 @layer components {

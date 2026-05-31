@@ -2,9 +2,11 @@ import { FormEvent, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { useAuth } from "../context/AuthContext";
-import { addThreadMessage, getAllMessageThreads } from "../utils/storage";
+import type { MessageThread } from "../types";
+import { addThreadMessage, getAllMessageThreads, updateThreadStatus } from "../utils/storage";
 
-const quickTemplates = ["确认年级和教材版本", "补充试课安排说明", "说明价格参考范围"];
+const quickTemplates = ["确认年级、教材版本和薄弱章节", "补充试课时长与试课目标", "说明参考预算和可沟通时间", "确认是否适合继续沟通"];
+const intentStatuses: MessageThread["status"][] = ["感兴趣", "待进一步沟通", "暂不合适", "已初步确认"];
 
 export default function Messages() {
   const { user } = useAuth();
@@ -28,7 +30,7 @@ export default function Messages() {
     if (!activeThread || !messageText.trim()) return;
     const next = addThreadMessage(activeThread.id, {
       sender: "me",
-      authorName: user?.nickname ?? "访客用户",
+      authorName: user?.nickname ?? "我",
       content: messageText.trim()
     });
     setThreads(next);
@@ -37,27 +39,40 @@ export default function Messages() {
     setMessageText("");
   };
 
+  const updateStatus = (status: MessageThread["status"]) => {
+    if (!activeThread) return;
+    const next = updateThreadStatus(activeThread.id, status);
+    setThreads(next);
+    setActiveThreadId(activeThread.id);
+  };
+
   return (
     <section className="container-page section-gap">
       <PageHero
-        eyebrow="Messages"
-        title="站内沟通"
-        description="用于在正式交易前确认需求、价格参考、试课安排和信息细节。沟通内容仅作为前期了解，不构成平台撮合或履约承诺。"
+        eyebrow="Initial Intent"
+        title="初步意向沟通"
+        description="双方可以基于某条家教需求或某份学生/教师展示资料发起站内沟通，确认基础信息、试课安排、参考预算和是否适合继续沟通。"
         fileName="messages-hero.jpg"
         imageAlt="站内沟通记录与学习资料"
         purpose="站内沟通与信息确认"
         tone="message"
       >
         <div className="panel-message p-5 text-sm leading-7 text-coffee">
-          TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。请勿发送证件、住址或私人联系方式等敏感信息。
+          当前沟通仅用于正式合作前的信息确认和初步意向判断，不代表平台撮合成功，也不构成交易、订单或履约承诺。当前为原型展示，会话仅保存在本地设备，不代表真实消息服务。
         </div>
       </PageHero>
+
+      {!user && (
+        <div className="mt-8 rounded-[22px] border border-coffee/10 bg-white/75 p-5 text-sm leading-7 text-coffee shadow-soft">
+          登录后可保存沟通记录和意向状态，方便之后回到个人中心继续查看。
+        </div>
+      )}
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[340px_1fr]">
         <aside className="card-message overflow-hidden">
           <div className="border-b border-coffee/10 p-5">
-            <h2 className="font-display text-2xl text-umber">沟通列表</h2>
-            <p className="mt-2 text-sm text-coffee/70">会话与沟通意向保存在本地 localStorage。</p>
+            <h2 className="font-display text-2xl text-umber">沟通记录</h2>
+            <p className="mt-2 text-sm text-coffee/70">用于保存正式合作前的沟通摘要和初步意向。</p>
           </div>
           <div className="max-h-[680px] overflow-y-auto">
             {threads.map((thread) => (
@@ -89,7 +104,32 @@ export default function Messages() {
                   <h2 className="mt-2 font-display text-3xl text-umber">{activeThread.participantName}</h2>
                   <p className="mt-2 text-sm leading-6 text-coffee">{activeThread.sourceTitle}</p>
                 </div>
-                <Link className="btn-secondary shrink-0" to="/community">返回社区</Link>
+                <Link className="btn-secondary shrink-0" to={activeThread.sourceType === "学生/教师资料" ? "/independent-teachers" : "/community?tab=needs"}>
+                  查看关联资料
+                </Link>
+              </div>
+              <div className="mt-5 grid gap-4 rounded-[18px] bg-sage/45 p-5 md:grid-cols-[1fr_auto] md:items-center">
+                <div>
+                  <p className="mb-3 inline-flex rounded-full bg-umber px-4 py-2 text-sm font-medium text-paper">当前意向：{activeThread.status}</p>
+                  <p className="font-medium text-umber">双方基础信息摘要</p>
+                  <p className="mt-2 text-sm leading-7 text-coffee">
+                    当前会话来自「{activeThread.sourceTitle}」，建议围绕城市、学段、科目、预算、时间、试课安排和可继续沟通条件进行确认。
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {intentStatuses.map((status) => (
+                    <button
+                      className={`rounded-full px-3 py-2 text-xs font-medium ${
+                        activeThread.status === status ? "bg-umber text-paper" : "bg-white/75 text-umber"
+                      }`}
+                      key={status}
+                      onClick={() => updateStatus(status)}
+                      type="button"
+                    >
+                      {status}
+                    </button>
+                  ))}
+                </div>
               </div>
             </header>
 
@@ -132,19 +172,19 @@ export default function Messages() {
                   className="field min-h-28"
                   value={messageText}
                   onChange={(event) => setMessageText(event.target.value)}
-                  placeholder="例如：想进一步确认年级、教材版本、试课时长或价格参考范围。"
+                  placeholder="例如：想进一步确认孩子基础、可沟通时间、试课内容或参考预算区间。"
                 />
               </label>
               <div className="mt-4 flex flex-col justify-between gap-3 md:flex-row md:items-center">
-                <p className="text-xs leading-6 text-coffee/70">请只讨论信息确认事项，不在站内发送交易付款、押金或订单安排。</p>
+                <p className="text-xs leading-6 text-coffee/70">请只讨论正式合作前的信息确认事项，不在站内发送敏感个人信息。</p>
                 <button className="btn-primary shrink-0" type="submit">发送站内消息</button>
               </div>
             </form>
           </article>
         ) : (
           <div className="card-message p-10 text-center">
-            <h2 className="title-section">暂时没有站内沟通记录</h2>
-            <p className="mt-4 text-coffee">可以从帖子详情或独立教师展示页发起了解。</p>
+            <h2 className="title-section">暂时没有沟通记录</h2>
+            <p className="mt-4 text-coffee">可以从家教需求详情或学生/教师展示页发起沟通。</p>
           </div>
         )}
       </div>

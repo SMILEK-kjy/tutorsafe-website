@@ -24,6 +24,9 @@ export default function Register() {
         <div className="soft-card p-8">
           <p className="eyebrow">Register</p>
           <h1 className="title-section mt-3">注册</h1>
+          <p className="mt-4 text-sm leading-7 text-coffee">
+            注册后，你可以保存需求、管理展示资料、收藏价格参考，并查看自己的沟通记录。无需提交身份证、学生证或教师资格证等强认证资料。
+          </p>
           <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
             <label className="grid gap-2">
               <span className="label">昵称</span>
@@ -40,11 +43,11 @@ export default function Register() {
             <label className="grid gap-2">
               <span className="label">用户身份</span>
               <select className="field" value={role} onChange={(event) => setRole(event.target.value as UserRole)}>
-                {["大学生", "独立教师", "家长", "学生", "了解行情"].map((item) => <option key={item}>{item}</option>)}
+                {["家长", "大学生家教", "独立教师", "其他", "了解行情"].map((item) => <option key={item}>{item}</option>)}
               </select>
               {role === "独立教师" && (
                 <p className="rounded-lg bg-linen/70 p-4 text-sm leading-7 text-coffee">
-                  独立教师适合长期从事家教、学科辅导或教学内容沉淀，希望建立展示页、沉淀经验内容或申请增值曝光的用户。
+                  独立教师适合长期从事家教、学科辅导或教学内容沉淀，希望建立展示页或沉淀经验内容的用户。
                 </p>
               )}
             </label>

@@ -13,18 +13,18 @@ const templateItems = [
 
 export default function ExperienceLibrary() {
   const [params, setParams] = useSearchParams();
-  const initialCategory = params.get("tab") === "paid" ? "高级教学包" : "全部";
+  const initialCategory = params.get("tab") === "paid" ? "内容整理包" : "全部";
   const [category, setCategory] = useState(initialCategory);
   const visibleContents = libraryContents.filter((article) => {
     const contentType = article.contentType ?? "免费经验";
     if (category === "全部") return true;
-    if (category === "免费经验" || category === "高级教学包") return contentType === category;
+    if (category === "免费经验" || category === "内容整理包") return contentType === category;
     return article.category === category || article.targetUser.includes(category);
   });
 
   const updateCategory = (item: string) => {
     setCategory(item);
-    if (item === "高级教学包") setParams({ tab: "paid" });
+    if (item === "内容整理包") setParams({ tab: "paid" });
     else setParams({});
   };
 
@@ -33,14 +33,14 @@ export default function ExperienceLibrary() {
       <PageHero
         eyebrow="Experience Library"
         title="经验库"
-        description="整理免费经验内容与高级教学包，帮助用户更清楚地了解家教沟通、教学设计和内容沉淀方法。"
+        description="整理家长需求描述、大学生家教报价、试课前沟通、课后反馈、长期辅导沟通和信息确认边界，帮助用户在正式合作前把问题说清楚。"
         fileName="experience-library-hero.jpg"
         imageAlt="经验整理、笔记本和学习资料"
         purpose="经验库整理场景"
         tone="experience"
       >
         <div className="panel-experience p-5 text-sm leading-7 text-coffee">
-          经验库统一承接免费经验与高级教学包。基础内容免费开放，高级教学包仅支持原型内模拟解锁和获取意向记录，不接入资金处理。
+          经验库统一承接免费经验与内容整理包。当前内容包仅用于内容展示与意向记录，不涉及在线支付。
         </div>
       </PageHero>
 
@@ -50,7 +50,7 @@ export default function ExperienceLibrary() {
             <p className="eyebrow text-[#c98c65]">Reading Shelf</p>
             <h2 className="font-display text-2xl text-umber">按内容类型进入经验库</h2>
           </div>
-          <p className="text-xs text-coffee/70">免费经验与高级教学包统一归档展示。</p>
+          <p className="text-xs text-coffee/70">免费经验与内容整理包统一归档展示。</p>
         </div>
         <div className="flex flex-wrap gap-2">
         {categories.map((item) => (
@@ -76,16 +76,16 @@ export default function ExperienceLibrary() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Paid Samples</p>
-            <h2 className="title-section mt-3">高级教学包</h2>
+            <h2 className="title-section mt-3">内容整理包</h2>
             <p className="mt-4 max-w-3xl leading-8 text-coffee">
-              高级教学包已合并在经验库中，作为教学方法、内容沉淀和独立教师资料整理的高级分区。
+              内容整理包已合并在经验库中，作为需求模板、试课清单、课后反馈和展示资料整理的样例分区。
             </p>
           </div>
-          <button className="btn-secondary" type="button" onClick={() => updateCategory("高级教学包")}>只看高级教学包</button>
+          <button className="btn-secondary" type="button" onClick={() => updateCategory("内容整理包")}>只看内容整理包</button>
         </div>
         <div className="mt-8 grid gap-7 lg:grid-cols-2">
           {advancedTeachingPacks.slice(0, 2).map((pack) => (
-            <ArticleCard article={pack} key={pack.id} compact />
+            <ArticleCard article={{ ...pack, contentType: "内容整理包" }} key={pack.id} compact />
           ))}
         </div>
       </section>
@@ -110,7 +110,7 @@ export default function ExperienceLibrary() {
       <section className="mt-10 card-read p-7 text-sm leading-7 text-coffee">
         <h2 className="font-display text-2xl text-umber">内容边界说明</h2>
         <p className="mt-3">
-          基础经验内容免费开放，高级教学包用于展示 TutorSafe 的内容产品能力。当前原型不接入资金处理接口，不生成履约记录，也不提供交易型闭环。
+          基础经验内容免费开放，内容整理包仅用于内容展示与意向记录，不涉及在线支付，也不构成交易型闭环。
         </p>
       </section>
     </section>

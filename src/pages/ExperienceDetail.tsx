@@ -29,7 +29,7 @@ export default function ExperienceDetail() {
   }
 
   const contentType = article.contentType ?? "免费经验";
-  const isPaid = contentType === "高级教学包" || article.isPaid;
+  const isPaid = contentType === "内容整理包" || article.isPaid;
   const isUnlocked = unlocked.includes(article.id);
   const isFavorite = favorites.includes(article.id);
   const recommendations = libraryContents
@@ -38,8 +38,8 @@ export default function ExperienceDetail() {
 
   const handleRequest = () => {
     saveServiceApplication({
-      serviceType: "高级教学包完整内容意向",
-      name: "访客用户",
+      serviceType: "内容整理包完整内容意向",
+      name: "当前用户",
       contact: "站内原型记录",
       note: `申请获取完整内容：${article.title}`
     });
@@ -56,24 +56,24 @@ export default function ExperienceDetail() {
             <span className={`rounded-full px-3 py-1 text-xs font-medium ${isPaid ? "bg-linen text-umber" : "bg-sage/70 text-umber"}`}>{contentType}</span>
             <span className="tag">{article.category}</span>
             <span className="tag">适合：{article.targetUser}</span>
-            <span className="tag">{isPaid && isUnlocked ? "已解锁" : article.readingTime}</span>
+            <span className="tag">{isPaid && isUnlocked ? "已查看样例" : article.readingTime}</span>
           </div>
           <h1 className="mt-5 font-display text-4xl leading-tight text-umber md:text-5xl">{article.title}</h1>
           <p className="mt-5 max-w-3xl leading-8 text-coffee">{article.solvedProblem}</p>
           {isPaid && (
             <p className="mt-4 max-w-3xl rounded-lg bg-linen/70 p-4 text-sm leading-7 text-coffee">
-              当前为原型展示，不接入资金处理接口，不生成履约记录。高级教学包仅用于展示内容产品能力，可通过模拟解锁或提交获取意向查看交互效果。
+              当前内容包仅用于内容展示与意向记录，不涉及在线支付，也不生成履约记录。
             </p>
           )}
         </div>
         <div className="grid gap-3">
           <button className="btn-secondary h-fit" type="button" onClick={() => setFavorites(toggleArticleFavorite(article.id))}>
-            {isFavorite ? "取消收藏" : "收藏内容"}
+            {isFavorite ? "取消收藏" : "收藏本文"}
           </button>
           {isPaid && (
             <>
               <button className="btn-primary h-fit" type="button" onClick={() => setUnlocked(toggleUnlockedPack(article.id))}>
-                {isUnlocked ? "取消模拟解锁" : "模拟解锁"}
+                {isUnlocked ? "已查看样例" : "查看样例"}
               </button>
               <button className="btn-secondary h-fit" type="button" onClick={handleRequest}>
                 {requested ? "已记录意向" : "申请获取完整内容"}
@@ -98,7 +98,7 @@ export default function ExperienceDetail() {
         <article className="soft-card p-8 md:p-10">
           {isPaid && (
             <div className="mb-8 grid gap-4 rounded-[22px] bg-cream/70 p-6">
-              <h2 className="font-display text-2xl text-umber">教学包概览</h2>
+              <h2 className="font-display text-2xl text-umber">内容包概览</h2>
               <p className="text-sm leading-7 text-coffee">内容方向：{article.contentDirection}</p>
               <p className="text-sm leading-7 text-coffee">使用场景：{article.useCase}</p>
               {article.catalog && (
@@ -128,6 +128,15 @@ export default function ExperienceDetail() {
             ))}
           </div>
           <p className={`mt-10 rounded-lg p-6 leading-8 text-umber ${isPaid ? "bg-linen/70" : "bg-sage/55"}`}>{article.content.conclusion}</p>
+          <div className="mt-8 rounded-[22px] bg-cream/70 p-6">
+            <h2 className="font-display text-2xl text-umber">继续关联查看</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link className="btn-secondary px-4 py-2" to="/price-reference">相关价格参考</Link>
+              <Link className="btn-secondary px-4 py-2" to="/community?tab=needs">相关家教需求</Link>
+              <Link className="btn-secondary px-4 py-2" to="/independent-teachers">相关学生/教师</Link>
+              <Link className="btn-primary px-4 py-2" to="/create-post">发布我的问题</Link>
+            </div>
+          </div>
         </article>
 
         <aside className="space-y-7">
@@ -146,7 +155,7 @@ export default function ExperienceDetail() {
             <h2 className="font-display text-2xl">还有拿不准的家教信息？</h2>
             <p className="mt-3 text-sm leading-7 text-paper/80">可以把具体情况发到社区，让更多人补充参考视角。</p>
             <div className="mt-6 grid gap-3">
-              <Link className="rounded-full bg-paper px-5 py-3 text-center text-sm font-medium text-umber" to="/create-post">发布求助</Link>
+              <Link className="rounded-full bg-paper px-5 py-3 text-center text-sm font-medium text-umber" to="/create-post">发布我的问题</Link>
               <Link className="rounded-full border border-paper/35 px-5 py-3 text-center text-sm font-medium" to="/community">进入互助社区</Link>
             </div>
           </div>

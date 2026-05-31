@@ -32,7 +32,7 @@ export default function Profile() {
           />
           <div className="soft-card p-10 text-center">
             <h1 className="title-section">登录后查看我的主页</h1>
-            <p className="mt-4 text-coffee">这里会展示你的发布、收藏和评论记录。</p>
+            <p className="mt-4 text-coffee">这里会展示你的需求、展示资料、收藏、沟通和社区记录。</p>
             <div className="mt-8 flex justify-center gap-3">
               <Link className="btn-primary" to="/login">登录</Link>
               <Link className="btn-secondary" to="/register">注册</Link>
@@ -49,8 +49,8 @@ export default function Profile() {
   const favoriteArticleIds = getArticleFavorites();
   const favoriteArticles = libraryContents.filter((article) => favoriteArticleIds.includes(article.id));
   const unlockedPackIds = getUnlockedPacks();
-  const unlockedPacks = libraryContents.filter((article) => article.contentType === "高级教学包" && unlockedPackIds.includes(article.id));
-  const displayApplications = getServiceApplications().filter((item) => item.serviceType.includes("独立教师"));
+  const unlockedPacks = libraryContents.filter((article) => article.contentType === "内容整理包" && unlockedPackIds.includes(article.id));
+  const displayApplications = getServiceApplications().filter((item) => item.serviceType.includes("展示"));
   const comments = Object.values(getCommentsMap()).flat().filter((comment) => comment.authorId === user.id || comment.authorName === user.nickname);
   const messageThreads = getAllMessageThreads().slice(0, 4);
 
@@ -73,7 +73,7 @@ export default function Profile() {
             <p className="mt-4 text-coffee">{user.nickname}｜{user.role}｜{user.email}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link className="btn-primary" to="/messages">站内沟通</Link>
+            <Link className="btn-primary" to="/messages">我的沟通</Link>
             <button className="btn-secondary" onClick={logout} type="button">退出登录</button>
           </div>
         </div>
@@ -83,8 +83,8 @@ export default function Profile() {
         <section>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="font-display text-3xl text-umber">我的站内沟通</h2>
-              <p className="mt-3 text-sm text-coffee/70">用于正式交易前的信息确认，不包含订单、押金或课时费处理。</p>
+              <h2 className="font-display text-3xl text-umber">我的沟通</h2>
+              <p className="mt-3 text-sm text-coffee/70">用于正式合作前的信息确认、初步意向判断和沟通记录保存。</p>
             </div>
             <Link className="btn-secondary" to="/messages">查看全部沟通</Link>
           </div>
@@ -105,10 +105,10 @@ export default function Profile() {
         <section>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="font-display text-3xl text-umber">我的展示申请</h2>
-              <p className="mt-3 text-sm text-coffee/70">独立教师展示、增值曝光和主页资料申请会在这里保留本地记录。</p>
+              <h2 className="font-display text-3xl text-umber">我的展示资料</h2>
+              <p className="mt-3 text-sm text-coffee/70">学生/教师展示资料草稿会在这里保留本地记录。</p>
             </div>
-            <Link className="btn-secondary" to="/independent-teachers">了解独立教师展示</Link>
+            <Link className="btn-secondary" to="/independent-teachers">完善展示资料</Link>
           </div>
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
             {displayApplications.length ? displayApplications.map((item) => (
@@ -122,22 +122,22 @@ export default function Profile() {
               </div>
             )) : (
               <div className="soft-card p-6">
-                <p className="text-coffee">你还没有提交独立教师展示申请。</p>
-                <Link className="mt-5 inline-flex text-sm font-medium text-moss" to="/independent-teachers">了解独立教师展示 →</Link>
+                <p className="text-coffee">你还没有保存展示资料草稿。</p>
+                <Link className="mt-5 inline-flex text-sm font-medium text-moss" to="/independent-teachers">完善展示资料 →</Link>
               </div>
             )}
           </div>
         </section>
 
         <section>
-          <h2 className="font-display text-3xl text-umber">我的发布</h2>
+          <h2 className="font-display text-3xl text-umber">我的需求</h2>
           <div className="mt-6 grid gap-7 lg:grid-cols-2">
             {myPosts.length ? myPosts.map((post) => <PostCard key={post.id} post={post} />) : <p className="text-coffee">还没有发布内容。</p>}
           </div>
         </section>
 
         <section>
-          <h2 className="font-display text-3xl text-umber">我的收藏帖子</h2>
+          <h2 className="font-display text-3xl text-umber">我的收藏需求 / 帖子</h2>
           <div className="mt-6 grid gap-7 lg:grid-cols-2">
             {favoritePosts.length ? favoritePosts.map((post) => <PostCard key={post.id} post={post} />) : <p className="text-coffee">还没有收藏帖子。</p>}
           </div>
@@ -151,14 +151,14 @@ export default function Profile() {
         </section>
 
         <section>
-          <h2 className="font-display text-3xl text-umber">我的内容包</h2>
+          <h2 className="font-display text-3xl text-umber">我的内容整理包</h2>
           <div className="mt-6 grid gap-7 lg:grid-cols-2">
-            {unlockedPacks.length ? unlockedPacks.map((article) => <ArticleCard article={article} compact key={article.id} />) : <p className="text-coffee">还没有模拟解锁高级教学包。</p>}
+            {unlockedPacks.length ? unlockedPacks.map((article) => <ArticleCard article={article} compact key={article.id} />) : <p className="text-coffee">还没有查看内容整理包样例。</p>}
           </div>
         </section>
 
         <section>
-          <h2 className="font-display text-3xl text-umber">我的评论</h2>
+          <h2 className="font-display text-3xl text-umber">我的社区发帖与回复</h2>
           <div className="mt-6 grid gap-4">
             {comments.length ? comments.map((comment) => (
               <div className="soft-card p-5" key={comment.id}>

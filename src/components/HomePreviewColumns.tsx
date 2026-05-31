@@ -105,7 +105,7 @@ export default function HomePreviewColumns() {
             <Link className="text-xs font-medium text-[#c98c65]" to="/experience-library">进入经验库 →</Link>
           </div>
           <div className="mt-6 divide-y divide-coffee/10">
-            {[...libraryContents.slice(0, 2), ...libraryContents.filter((article) => article.contentType === "高级教学包").slice(0, 2)].map((article) => (
+            {[...libraryContents.slice(0, 2), ...libraryContents.filter((article) => article.contentType === "内容整理包").slice(0, 2)].map((article) => (
               <Link className="flex gap-4 py-3 text-sm hover:text-[#c98c65]" key={article.id} to={`/experience-library/${article.id}`}>
                 <span className="flex-1 font-medium text-umber">{article.title}</span>
                 <span className="shrink-0 text-xs text-coffee/60">{article.contentType ?? "免费经验"}</span>

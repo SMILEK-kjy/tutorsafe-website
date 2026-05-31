@@ -117,7 +117,7 @@ export const createCommunicationIntent = (draft: CommunicationIntentDraft) => {
     threadId,
     sender: "system",
     authorName: "TutorSafe",
-    content: "TutorSafe 仅提供信息展示与站内沟通服务，不参与家教交易，不处理课时费、押金、订单或履约。",
+    content: "TutorSafe 仅提供正式合作前的信息展示与初步沟通服务，不参与后续交易、费用结算或履约安排。",
     createdAt: timestamp
   };
   const intentMessage: ThreadMessage = {
@@ -134,7 +134,7 @@ export const createCommunicationIntent = (draft: CommunicationIntentDraft) => {
     participantRole: draft.participantRole,
     sourceType: draft.sourceType,
     sourceTitle: draft.sourceTitle,
-    status: "沟通意向",
+    status: "待进一步沟通",
     createdAt: date,
     updatedAt: date,
     messages: [systemMessage, intentMessage]
@@ -162,6 +162,22 @@ export const addThreadMessage = (threadId: string, message: Omit<ThreadMessage, 
     status: "信息确认中",
     updatedAt: date,
     messages: [...target.messages, nextMessage]
+  };
+  const nextStored = [nextThread, ...stored.filter((thread) => thread.id !== threadId)];
+  write(keys.messageThreads, nextStored);
+  return getAllMessageThreads();
+};
+
+export const updateThreadStatus = (threadId: string, status: MessageThread["status"]) => {
+  const date = new Date().toISOString().slice(0, 10);
+  const stored = getStoredMessageThreads();
+  const seedThread = mockMessageThreads.find((thread) => thread.id === threadId);
+  const target = stored.find((thread) => thread.id === threadId) ?? seedThread;
+  if (!target) return getAllMessageThreads();
+  const nextThread: MessageThread = {
+    ...target,
+    status,
+    updatedAt: date
   };
   const nextStored = [nextThread, ...stored.filter((thread) => thread.id !== threadId)];
   write(keys.messageThreads, nextStored);

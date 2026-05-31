@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import PostCard from "../components/PostCard";
 import { cities, grades, postTypes, roles, schools, subjects } from "../data/mockData";
@@ -7,52 +7,73 @@ import { getAllPosts } from "../utils/storage";
 
 const filterGroups = [
   ["城市", "city", cities],
-  ["学校", "school", schools],
-  ["用户身份", "role", roles],
-  ["帖子类型", "type", postTypes],
-  ["年级", "grade", grades],
+  ["区域 / 学校周边", "school", schools],
+  ["身份类型", "role", roles],
+  ["问题类型", "type", postTypes],
+  ["学段", "grade", grades],
   ["科目", "subject", subjects]
 ] as const;
 
-const hotTopics = ["试课前应该确认什么", "价格是否合理", "需求怎么写清楚", "独立教师展示信息怎么看"];
+const needTags = ["可沟通", "已有初步意向", "暂停沟通", "接受试课沟通", "可线上沟通"];
+const communityTopics = ["价格求助", "试课沟通", "家长需求", "大学生家教经验", "课后反馈", "信息确认"];
 
 export default function Community() {
+  const [params, setParams] = useSearchParams();
+  const currentTab = params.get("tab") === "community" ? "community" : "needs";
   const [filters, setFilters] = useState<Record<string, string>>({});
   const posts = useMemo(() => getAllPosts(), []);
   const filteredPosts = posts.filter((post) =>
     filterGroups.every(([, key]) => !filters[key] || filters[key] === "全部" || post[key] === filters[key])
   );
+  const visiblePosts = currentTab === "needs"
+    ? filteredPosts.filter((post) => post.role === "家长" || post.type === "家教需求" || post.type === "家长需求")
+    : filteredPosts;
+  const heroTitle = currentTab === "needs" ? "家教需求广场" : "家教互助社区";
+  const heroDescription = currentTab === "needs"
+    ? "家长可以发布城市、区域、学段、科目、预算、试课安排和孩子基础；学生/教师可以先查看公开需求，再判断是否发起站内沟通。"
+    : "围绕价格求助、试课沟通、需求描述、大学生家教经验、课后反馈和信息确认，补充更多前期判断视角。";
 
   return (
     <section className="container-page section-gap">
       <PageHero
-        eyebrow="Community"
-        title="家教互助社区"
-        description="看看其他用户遇到过哪些家教问题，也可以发布你的疑问，让大家一起补充判断视角。"
+        eyebrow={currentTab === "needs" ? "Tutoring Needs" : "Community"}
+        title={heroTitle}
+        description={heroDescription}
         fileName="community-hero-discussion.jpg"
         imageAlt="学生讨论家教信息"
-        purpose="社区讨论场景"
+        purpose="家教需求与社区讨论场景"
         tone="community"
       >
         <div className="panel-community p-6">
-          <p className="font-display text-2xl text-umber">信息标签</p>
+          <p className="font-display text-2xl text-umber">{currentTab === "needs" ? "需求状态" : "社区分类"}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {["信息较完整", "信息待补充", "价格待确认", "试课信息待补充", "需求描述待完善"].map((tag) => (
+            {(currentTab === "needs" ? needTags : communityTopics).map((tag) => (
               <span className="tag-community" key={tag}>{tag}</span>
             ))}
           </div>
         </div>
       </PageHero>
 
-      <section className="mt-10 grid gap-4 rounded-[28px] bg-sage/35 p-5 md:grid-cols-4">
-        {hotTopics.map((topic, index) => (
-          <div className="rounded-[20px] border border-[#879169]/15 bg-white/70 p-5" key={topic}>
-            <span className="tag-community">热门问题 {index + 1}</span>
-            <p className="mt-4 font-display text-xl leading-snug text-umber">{topic}</p>
-            <p className="mt-3 text-xs text-coffee/70">适合在正式沟通前补充判断视角。</p>
-          </div>
-        ))}
-      </section>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button
+          className={`rounded-full px-5 py-2.5 text-sm font-medium ${currentTab === "needs" ? "bg-umber text-paper" : "bg-white/70 text-umber"}`}
+          onClick={() => setParams({ tab: "needs" })}
+          type="button"
+        >
+          家教需求
+        </button>
+        <button
+          className={`rounded-full px-5 py-2.5 text-sm font-medium ${currentTab === "community" ? "bg-umber text-paper" : "bg-white/70 text-umber"}`}
+          onClick={() => setParams({ tab: "community" })}
+          type="button"
+        >
+          互助社区
+        </button>
+      </div>
+
+      <div className="mt-8 rounded-[24px] bg-sage/40 p-5 text-sm leading-7 text-coffee">
+        TutorSafe 仅用于正式合作前的信息展示与初步沟通，不参与后续交易、课时结算或履约担保。请勿在公开内容中填写手机号、微信号、详细住址、身份证号等敏感信息。
+      </div>
 
       <div className="mt-10 panel-community p-5">
         <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -72,12 +93,12 @@ export default function Community() {
       </div>
 
       <div className="mt-10 flex items-center justify-between gap-4">
-        <p className="text-sm text-coffee">共找到 {filteredPosts.length} 条帖子</p>
-        <Link className="btn-primary" to="/create-post">发布到互助社区</Link>
+        <p className="text-sm text-coffee">共找到 {visiblePosts.length} 条{currentTab === "needs" ? "家教需求" : "讨论内容"}</p>
+        <Link className="btn-primary" to="/create-post">{currentTab === "needs" ? "发布家教需求" : "发布我的问题"}</Link>
       </div>
 
       <div className="mt-8 grid gap-7 lg:grid-cols-2">
-        {filteredPosts.map((post) => <PostCard key={post.id} post={post} />)}
+        {visiblePosts.map((post) => <PostCard key={post.id} post={post} />)}
       </div>
     </section>
   );

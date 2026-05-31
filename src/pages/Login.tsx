@@ -29,6 +29,9 @@ export default function Login() {
         <div className="soft-card p-8">
           <p className="eyebrow">Login</p>
           <h1 className="title-section mt-3">登录</h1>
+          <p className="mt-4 text-sm leading-7 text-coffee">
+            登录后，你可以保存需求、管理展示资料、收藏价格参考，并查看自己的沟通记录。
+          </p>
           <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
             <label className="grid gap-2">
               <span className="label">邮箱</span>

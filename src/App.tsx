@@ -22,7 +22,7 @@ export default function App() {
   return (
     <div className="min-h-screen text-umber">
       <Navbar />
-      <main>
+      <main className="pt-4">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/community" element={<Community />} />
